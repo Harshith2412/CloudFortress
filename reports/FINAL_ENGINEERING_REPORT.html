@@ -1,0 +1,449 @@
+<!doctype html><meta charset='utf-8'><title>CloudFortress — Final Engineering Report</title><style>body{font:14px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#1d1d1b}table{border-collapse:collapse;font-size:12px}td,th{border:1px solid #ccc;padding:3px 6px;vertical-align:top}code{background:#f3f3f1;padding:0 3px}img{max-width:100%}blockquote{border-left:4px solid #c2771a;margin:0;padding-left:1rem;color:#444}</style><h1>CloudFortress — Final Engineering Report</h1>
+<p>Evidence run: <code>evidence/runs/20261222T161258Z</code> · working-tree SHA-256 <code>1f75279e87f3e222…</code> · host Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39, 1 CPU · profile <strong>simulation</strong>.</p>
+<blockquote>
+<p>All environment observations below come from the deterministic simulator (SIMULATED) unless marked LIVE_LOCAL (real local process/files)
+or CONTRACT_TESTED (fixtures). Nothing here was observed on a real enterprise, a cloud account, or any non-lab system.</p>
+</blockquote>
+<h2>1. Summary of achieved counts vs targets</h2>
+<table>
+<thead>
+<tr>
+<th>item</th>
+<th>target</th>
+<th>achieved</th>
+<th>verification</th>
+<th>evidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>modelled assets</td>
+<td>≥20</td>
+<td>22 (21 simulated, 1 live-local)</td>
+<td>SIMULATED</td>
+<td><code>lab/seed/enterprise.json</code></td>
+</tr>
+<tr>
+<td>executable controls</td>
+<td>≥50</td>
+<td>60</td>
+<td>positive+negative test per control</td>
+<td><code>security/controls/CONTROL_CATALOG.md</code></td>
+</tr>
+<tr>
+<td>remediation workflows</td>
+<td>≥15</td>
+<td>18</td>
+<td>each executed via API with approval + independent verification</td>
+<td><code>docs/operations/workflows.md</code></td>
+</tr>
+<tr>
+<td>scenarios</td>
+<td>≥25</td>
+<td>32 defined, 32 pass / 0 fail / 0 skipped</td>
+<td>per-scenario class</td>
+<td><code>evidence/runs/20261222T161258Z/scenarios/</code></td>
+</tr>
+<tr>
+<td>automated tests</td>
+<td>≥100</td>
+<td>268 run: 268 passed, 0 failed, 0 skipped</td>
+<td>JUnit</td>
+<td><code>evidence/runs/20261222T161258Z/tests/junit.xml</code></td>
+</tr>
+<tr>
+<td>coverage</td>
+<td>≥85% core</td>
+<td>90.1% overall; 88.8% over core business-logic modules</td>
+<td>pytest-cov</td>
+<td><code>evidence/runs/20261222T161258Z/tests/coverage.json</code></td>
+</tr>
+<tr>
+<td>runbooks</td>
+<td>≥10</td>
+<td>10</td>
+<td>documentation; RB-05 and RB-07 paths executed in tests/scenarios</td>
+<td><code>security/runbooks/</code></td>
+</tr>
+</tbody></table>
+<p>Test-count note: 121 of the test cases are catalog-driven per-control checks (60 positive, 60 negative, 1 integrity).</p>
+<h2>2. Verified capabilities</h2>
+<ul>
+<li>End-to-end demo (<code>evidence/runs/20261222T161258Z/demo/</code>): misconfiguration injected → NET-01 fails → P1 finding → triage → plan (dry run) → operator approval attempt rejected (HTTP 403) → approver approval → execution → independent re-check → findings closed by reassessment → evidence hash verified → report. Open findings 3 → 1 (the remaining one is the intentionally seeded dormant account).</li>
+<li>Forced failure: postcondition failure injected → job <code>rolled_back</code>, rollback outcome <code>rolled_back</code>, follow-up assessment shows the drift still present (state returned to before-state).</li>
+<li>Browser UI (LIVE_LOCAL, headless Chromium against uvicorn): 15 pages, 0 console/page errors, badge text: &quot;PROFILE: SIMULATION — results are SIMULATED&quot;. Screenshots: <code>evidence/runs/20261222T161258Z/ui/</code>.</li>
+<li>Real local operations (LIVE_LOCAL): lab CA issuance/renewal + <code>openssl verify</code>, encrypted secret rotation, encrypted backup/restore, canary file scan, Ansible lab playbook (check/diff → apply → idempotent re-check → unsafe-root guard), SQLite control-plane backup with row-count verification.</li>
+</ul>
+<p><img src="figures/controls_before_after.svg" alt="controls"></p>
+<h2>3. Measured results (this host only; small synthetic workload)</h2>
+<p>Method and raw values: <code>evidence/runs/20261222T161258Z/metrics/metrics.json</code>, <code>resource_usage.json</code>. Not a production benchmark.</p>
+<table>
+<thead>
+<tr>
+<th>metric</th>
+<th>value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>assessment run (inventory sync + 298 evaluations + evidence write)</td>
+<td>106.6 ms (p95 157.5 ms, n=20)</td>
+</tr>
+<tr>
+<td>derived assessment throughput</td>
+<td>2795.2 evaluations/s</td>
+</tr>
+<tr>
+<td>observation → alert (monitor run after simulated heartbeat loss)</td>
+<td>5.1 ms (p95 12.1 ms, n=5)</td>
+</tr>
+<tr>
+<td>approved change → verified (execute incl. re-check and evidence)</td>
+<td>22.0 ms (p95 82.0 ms, n=10)</td>
+</tr>
+<tr>
+<td>rollback outcomes under injected postcondition failure</td>
+<td>5/5 rolled back</td>
+</tr>
+<tr>
+<td>lab dataset restore (500 records, decrypt+extract+verify)</td>
+<td>0.8 ms (p95 1.1 ms, n=10)</td>
+</tr>
+<tr>
+<td>control-plane DB backup+restore with row-count check</td>
+<td>3.7 ms, verified=True</td>
+</tr>
+<tr>
+<td>HTTP GET /health over loopback (uvicorn, n=50)</td>
+<td>median 1.34 ms, p95 2.49 ms</td>
+</tr>
+<tr>
+<td>HTTP GET /assets?limit=50 over loopback (uvicorn, n=50)</td>
+<td>median 3.63 ms, p95 4.22 ms</td>
+</tr>
+<tr>
+<td>HTTP GET /findings?limit=50 over loopback (uvicorn, n=50)</td>
+<td>median 3.03 ms, p95 3.27 ms</td>
+</tr>
+<tr>
+<td>HTTP GET /status over loopback (uvicorn, n=50)</td>
+<td>median 9.00 ms, p95 10.19 ms</td>
+</tr>
+<tr>
+<td>uvicorn peak RSS after seed + 30 assessments</td>
+<td>103.3 MiB; runtime data 3.9 MB</td>
+</tr>
+</tbody></table>
+<p><img src="figures/http_latency.svg" alt="latency"></p>
+<h2>4. Checks executed (exit codes)</h2>
+<table>
+<thead>
+<tr>
+<th>step</th>
+<th>exit</th>
+<th>status</th>
+<th>seconds</th>
+<th>log</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>lint</td>
+<td>0</td>
+<td>ok</td>
+<td>0.0</td>
+<td><code>evidence/runs/20261222T161258Z/logs/lint.log</code></td>
+</tr>
+<tr>
+<td>secret_scan</td>
+<td>0</td>
+<td>ok</td>
+<td>0.1</td>
+<td><code>evidence/runs/20261222T161258Z/logs/secret_scan.log</code></td>
+</tr>
+<tr>
+<td>bandit</td>
+<td>0</td>
+<td>ok</td>
+<td>0.8</td>
+<td><code>evidence/runs/20261222T161258Z/logs/bandit.log</code></td>
+</tr>
+<tr>
+<td>bandit_gate</td>
+<td>0</td>
+<td>ok</td>
+<td>0.8</td>
+<td><code>evidence/runs/20261222T161258Z/logs/bandit_gate.log</code></td>
+</tr>
+<tr>
+<td>pip_audit</td>
+<td>0</td>
+<td>ok</td>
+<td>9.8</td>
+<td><code>evidence/runs/20261222T161258Z/logs/pip_audit.log</code></td>
+</tr>
+<tr>
+<td>tests</td>
+<td>0</td>
+<td>ok</td>
+<td>95.6</td>
+<td><code>evidence/runs/20261222T161258Z/logs/tests.log</code></td>
+</tr>
+<tr>
+<td>scenarios</td>
+<td>0</td>
+<td>ok</td>
+<td>29.2</td>
+<td><code>evidence/runs/20261222T161258Z/logs/scenarios.log</code></td>
+</tr>
+<tr>
+<td>demo</td>
+<td>0</td>
+<td>ok</td>
+<td>2.5</td>
+<td><code>evidence/runs/20261222T161258Z/logs/demo.log</code></td>
+</tr>
+<tr>
+<td>measure</td>
+<td>0</td>
+<td>ok</td>
+<td>9.0</td>
+<td><code>evidence/runs/20261222T161258Z/logs/measure.log</code></td>
+</tr>
+<tr>
+<td>resources</td>
+<td>0</td>
+<td>ok</td>
+<td>6.4</td>
+<td><code>evidence/runs/20261222T161258Z/logs/resources.log</code></td>
+</tr>
+<tr>
+<td>ui</td>
+<td>0</td>
+<td>ok</td>
+<td>5.1</td>
+<td><code>evidence/runs/20261222T161258Z/logs/ui.log</code></td>
+</tr>
+<tr>
+<td>compliance</td>
+<td>0</td>
+<td>ok</td>
+<td>1.9</td>
+<td><code>evidence/runs/20261222T161258Z/logs/compliance.log</code></td>
+</tr>
+<tr>
+<td>openapi</td>
+<td>0</td>
+<td>ok</td>
+<td>1.0</td>
+<td><code>evidence/runs/20261222T161258Z/logs/openapi.log</code></td>
+</tr>
+</tbody></table>
+<p>Additional recorded artifacts: Ansible logs <code>evidence/runs/20261222T161258Z/ansible/</code>, OpenTofu fmt/init logs <code>evidence/runs/20261222T161258Z/iac/</code> (init BLOCKED: registry unreachable).</p>
+<h2>5. Integration status</h2>
+<p>Counts by status: {&#39;CONTRACT_TESTED&#39;: 6, &#39;DEFERRED&#39;: 13, &#39;SIMULATED&#39;: 5, &#39;LIVE_LOCAL&#39;: 2, &#39;ALTERNATIVE&#39;: 4, &#39;NOT_RUN&#39;: 5, &#39;BLOCKED&#39;: 1}.</p>
+<table>
+<thead>
+<tr>
+<th>tool</th>
+<th>status</th>
+<th>limitation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Keycloak</td>
+<td>CONTRACT_TESTED</td>
+<td>RS256/JWKS verification tested with locally generated keys; no Keycloak server was run (no container runtime). Realm export provided at infrastructure/compose/keycloak/realm-cloudfortress.json (NOT_RUN; JSON validated by parser only).</td>
+</tr>
+<tr>
+<td>FreeIPA</td>
+<td>DEFERRED</td>
+<td>No adapter; requires a Linux VM.</td>
+</tr>
+<tr>
+<td>Samba AD</td>
+<td>DEFERRED</td>
+<td>No adapter; Windows/AD lab not available.</td>
+</tr>
+<tr>
+<td>JumpServer</td>
+<td>DEFERRED</td>
+<td>Privileged access modelled via grants with approval+expiry (IAM-05).</td>
+</tr>
+<tr>
+<td>OPNsense</td>
+<td>SIMULATED</td>
+<td>Zone policy enforced in simulator; no appliance adapter.</td>
+</tr>
+<tr>
+<td>nftables</td>
+<td>CONTRACT_TESTED</td>
+<td>Ruleset rendered from zone policy and structurally tested; <code>nft -c</code> not available; never applied to host.</td>
+</tr>
+<tr>
+<td>WireGuard</td>
+<td>SIMULATED</td>
+<td>Peers, scope, expiry and revocation simulated.</td>
+</tr>
+<tr>
+<td>Headscale</td>
+<td>DEFERRED</td>
+<td></td>
+</tr>
+<tr>
+<td>Wazuh</td>
+<td>SIMULATED</td>
+<td>Agent heartbeat/inventory simulated; no manager API adapter run.</td>
+</tr>
+<tr>
+<td>osquery</td>
+<td>SIMULATED</td>
+<td></td>
+</tr>
+<tr>
+<td>Suricata</td>
+<td>SIMULATED</td>
+<td>Sensor freshness + IDS events via synthetic event ingestion.</td>
+</tr>
+<tr>
+<td>Zeek</td>
+<td>DEFERRED</td>
+<td></td>
+</tr>
+<tr>
+<td>Wireshark/tshark</td>
+<td>DEFERRED</td>
+<td>tshark not installed; no captures generated.</td>
+</tr>
+<tr>
+<td>NetBox</td>
+<td>CONTRACT_TESTED</td>
+<td></td>
+</tr>
+<tr>
+<td>GLPI</td>
+<td>CONTRACT_TESTED</td>
+<td></td>
+</tr>
+<tr>
+<td>Greenbone/OpenVAS</td>
+<td>CONTRACT_TESTED</td>
+<td>Parser tested on fixture subset of GMP report XML; simulator emits same format. No scanner run.</td>
+</tr>
+<tr>
+<td>Nuclei</td>
+<td>CONTRACT_TESTED</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenSCAP</td>
+<td>DEFERRED</td>
+<td>Host hardening controls evaluated from simulated observations.</td>
+</tr>
+<tr>
+<td>Lynis</td>
+<td>DEFERRED</td>
+<td></td>
+</tr>
+<tr>
+<td>Ansible</td>
+<td>LIVE_LOCAL</td>
+<td>lab-file-permissions.yml executed for real against a temporary lab directory (check+diff, apply, idempotent re-check, unsafe-root guard). hardening.yml syntax-checked only; never run against hosts.</td>
+</tr>
+<tr>
+<td>OpenBao</td>
+<td>ALTERNATIVE</td>
+<td>OpenBao not run; migration note in docs/integrations.md.</td>
+</tr>
+<tr>
+<td>step-ca</td>
+<td>ALTERNATIVE</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenSSL</td>
+<td>LIVE_LOCAL</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenDLP</td>
+<td>ALTERNATIVE</td>
+<td>OpenDLP is unmaintained; replaced by bounded canary scanner.</td>
+</tr>
+<tr>
+<td>YARA</td>
+<td>DEFERRED</td>
+<td>yara not installed; regex canary rules used instead.</td>
+</tr>
+<tr>
+<td>Metasploit Framework</td>
+<td>DEFERRED</td>
+<td>Intentionally not integrated; exploitation disabled by design.</td>
+</tr>
+<tr>
+<td>sqlmap</td>
+<td>DEFERRED</td>
+<td>Intentionally not integrated; APP-04 validated via benign input probes.</td>
+</tr>
+<tr>
+<td>CISO Assistant Community</td>
+<td>NOT_RUN</td>
+<td>Export produced; import into CISO Assistant not verified.</td>
+</tr>
+<tr>
+<td>DefectDojo</td>
+<td>DEFERRED</td>
+<td>Native finding lifecycle implemented in control plane.</td>
+</tr>
+<tr>
+<td>Restic</td>
+<td>ALTERNATIVE</td>
+<td></td>
+</tr>
+<tr>
+<td>BorgBackup</td>
+<td>DEFERRED</td>
+<td></td>
+</tr>
+<tr>
+<td>Prometheus</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr>
+<td>Grafana</td>
+<td>NOT_RUN</td>
+<td></td>
+</tr>
+<tr>
+<td>OpenTofu</td>
+<td>BLOCKED</td>
+<td>tofu fmt -check passed; init/validate/plan BLOCKED because registry.opentofu.org is not reachable from the build host. deploy_enabled defaults to false. Never applied.</td>
+</tr>
+<tr>
+<td>Docker/Compose</td>
+<td>NOT_RUN</td>
+<td>No container runtime in build environment; YAML parsed only. Image digests not resolved.</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>NOT_RUN</td>
+<td>All verification used SQLite. PostgreSQL path (psycopg driver, Alembic migration) is untested.</td>
+</tr>
+</tbody></table>
+<h2>6. Threats and limitations</h2>
+<ul>
+<li>Threat model with test linkage: <code>docs/security/threat-model.md</code> (20 threats). Residual: audit chain is tamper-evident, not immutable; OIDC verified only with locally generated keys; regex-based redaction; per-process rate limiting.</li>
+<li>No live security tool (Keycloak, Wazuh, Greenbone, Suricata, OpenSCAP, OpenBao, step-ca, Restic, Prometheus, Grafana) was run; no container runtime.</li>
+<li>PostgreSQL is untested; all DB verification used SQLite.</li>
+<li>OpenTofu validate/plan blocked; CI workflow never executed; image digests not pinned.</li>
+<li>Risk weights are a documented, uncalibrated model; EPSS/KEV values in fixtures are synthetic and labelled as such.</li>
+<li>The simulator models behaviours, not real systems; scenario outcomes demonstrate control-plane logic, not detection efficacy in a real network.</li>
+</ul>
+<h2>7. Remaining work</h2>
+<p>See <code>BUILD_STATE.md</code> (remaining work) and <code>docs/status-matrix.md</code>.</p>
+<h2>8. Reproduction</h2>
+<pre><code class="language-bash">make doctor
+PIP_FLAGS=--break-system-packages make bootstrap   # flags only needed on externally-managed Pythons
+make test &amp;&amp; make scenarios &amp;&amp; make demo
+make evidence          # full pipeline → evidence/runs/&lt;UTC&gt;/
+python3 scripts/make_report.py
+</code></pre>
+

@@ -1,0 +1,61 @@
+control_id,title,nist_csf_2_0,nist_800_53_r5,overall,pass,fail,unknown,not_applicable,exception,evidence_id,assessment_run,source_class,evidence_age_days
+IAM-01,Active user has an approved identity and owner,PR.AA-01,AC-2,pass,14,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-02,Disabled users cannot obtain new sessions,PR.AA-05,AC-2(3),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-03,Privileged accounts have required MFA policy,PR.AA-03,IA-2(1),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-04,Group membership matches department baseline,PR.AA-05,AC-2;AC-6,pass,11,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-05,Privileged access grant has valid approval and expiry,PR.AA-05,AC-2(2);AC-6(5),pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-06,Dormant accounts are identified,PR.AA-01,AC-2(3),fail,10,1,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-07,Service account has owner and scoped access,PR.AA-05,AC-6;IA-9,pass,3,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-08,No unauthorized administrator membership,PR.AA-05,AC-6(7),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-09,Offboarding revokes applicable sessions and grants,PR.AA-01,PS-4,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+IAM-10,Administrative changes are audited,DE.CM-03,AU-2;AU-9,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-01,User and database zones are separated,PR.IR-01,SC-7,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-02,Management interfaces restricted to admin zone,PR.IR-01,SC-7;AC-17,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-03,Unapproved inbound paths denied,PR.IR-01,SC-7(5),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-04,Unauthorized outbound path detected or denied,PR.IR-01,SC-7(5),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-05,Internal API access restricted to approved clients,PR.AA-05,AC-4,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-06,VPN peer scope matches policy,PR.AA-05,AC-17,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-07,Expired/revoked VPN peer loses access,PR.AA-05,AC-17;AC-2(3),pass,1,0,0,2,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-08,Firewall configuration drift identified,DE.CM-01,CM-3;CM-6,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-09,Assessment zone isolated from management network,PR.IR-01,SC-7,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+NET-10,Network sensor is reporting within freshness threshold,DE.CM-01,SI-4,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-01,Supported asset OS/version inventoried,ID.AM-02,CM-8;SA-22,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-02,Endpoint monitoring agent heartbeat is current,DE.CM-09,SI-4,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-03,Required security package/version present,PR.PS-01,CM-7,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-04,Unapproved listening service identified,DE.CM-09,CM-7,pass,19,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-05,Remote administrative access meets policy,PR.AA-05,AC-17,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-06,Privileged local group matches baseline,PR.AA-05,AC-6,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-07,Required host auditing enabled,DE.CM-09,AU-12,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-08,Sensitive configuration file permissions match policy,PR.DS-01,AC-3,pass,2,0,0,14,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-09,Critical package updates are tracked,ID.RA-01,SI-2,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+END-10,Quarantine state and allowed management path verified,RS.MI-01,IR-4;SC-7,pass,16,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-01,Asset has current assessment report,ID.RA-01,RA-5,pass,18,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-02,High-risk finding has remediation owner,ID.RA-06,RA-5;PM-4,not_applicable,0,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-03,Finding deduplicated across repeat reports,ID.RA-01,RA-5,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-04,Critical finding has documented SLA,ID.RA-06,RA-5;SI-2,not_applicable,0,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-05,Overdue open finding escalated,ID.RA-06,SI-2,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-06,Finding closure requires independent reassessment,ID.RA-06,SI-2;CA-7,not_applicable,0,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-07,Risk exception is scoped and unexpired,GV.RM-04,CA-5;PM-4,not_applicable,0,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+VUL-08,Exploitation/exposure attributes trace to evidence,ID.RA-02,RA-3,not_applicable,0,0,0,1,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-01,Secret reference has owner,PR.DS-01,IA-5,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-02,Secret access follows least privilege,PR.AA-05,AC-6;IA-5,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-03,Rotation due dates are tracked,PR.DS-01,IA-5(1),pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-04,No raw secret leaked in generated evidence,PR.DS-01,SI-12,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-05,Certificates have adequate remaining validity per policy,PR.DS-02,SC-17,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-06,TLS trust chain validated for applicable service,PR.DS-02,SC-8;SC-17,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-07,Certificate registry identifies revoked/obsolete credentials,PR.DS-02,SC-17;IA-5(2),pass,3,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+SEC-08,Synthetic sensitive-data canary detected when placed in unauthorized lab location,PR.DS-01,SI-4;AC-4,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-01,Internal API requires valid authentication,PR.AA-03,IA-2;AC-3,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-02,Cross-department resource access denied,PR.AA-05,AC-3;AC-4,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-03,Administrative API route requires privileged role,PR.AA-05,AC-6(10),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-04,Untrusted input rejected safely,PR.PS-06,SI-10,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-05,App security event forwarded to controller,DE.CM-09,AU-6;SI-4,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+APP-06,Application dependency finding tracked,ID.RA-01,SA-11;RA-5,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-01,Required backup exists within retention interval,PR.DS-11,CP-9,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-02,Backup restore validated in isolated destination,PR.DS-11;RC.RP-03,CP-9(1);CP-10,pass,2,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-03,Control evidence is recent and hash-verified,ID.IM-02,AU-10;SI-7,unknown,0,0,1,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-04,Required configuration baseline is versioned,PR.PS-01,CM-2,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-05,Unauthorized configuration drift detected,DE.CM-09,CM-3;CM-6,pass,19,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-06,Change execution requires valid approval per policy,PR.PS-01,CM-3(2),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-07,Post-remediation verification recorded,ID.IM-02,CM-4(2),pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0
+OPS-08,Failed change has rollback outcome or escalation,RC.RP-01,CP-10;CM-3,pass,1,0,0,0,0,EV-2c02bfbe7ffb4a59,RUN-a488614e3a,SIMULATED,0

@@ -1,0 +1,100 @@
+{
+  "base": "http://127.0.0.1:35851",
+  "user": "admin1",
+  "badge": "PROFILE: SIMULATION — results are SIMULATED",
+  "pages": [
+    {
+      "page": "overview",
+      "ok": true,
+      "table_rows": 0,
+      "heading": "Overview"
+    },
+    {
+      "page": "assets",
+      "ok": true,
+      "table_rows": 22,
+      "heading": "Assets"
+    },
+    {
+      "page": "identities",
+      "ok": true,
+      "table_rows": 15,
+      "heading": "Identities"
+    },
+    {
+      "page": "controls",
+      "ok": true,
+      "table_rows": 304,
+      "heading": "Control evaluations"
+    },
+    {
+      "page": "findings",
+      "ok": true,
+      "table_rows": 5,
+      "heading": "Findings (risk ordered)"
+    },
+    {
+      "page": "network",
+      "ok": true,
+      "table_rows": 33,
+      "heading": "Network zones"
+    },
+    {
+      "page": "events",
+      "ok": true,
+      "table_rows": 1,
+      "heading": "Events & alerts"
+    },
+    {
+      "page": "incidents",
+      "ok": true,
+      "table_rows": 1,
+      "heading": "Incidents"
+    },
+    {
+      "page": "plans",
+      "ok": true,
+      "table_rows": 0,
+      "heading": "Plans & approvals"
+    },
+    {
+      "page": "jobs",
+      "ok": true,
+      "table_rows": 0,
+      "heading": "Remediation jobs"
+    },
+    {
+      "page": "exceptions",
+      "ok": true,
+      "table_rows": 0,
+      "heading": "Exceptions"
+    },
+    {
+      "page": "integrations",
+      "ok": true,
+      "table_rows": 36,
+      "heading": "Integration status"
+    },
+    {
+      "page": "evidence",
+      "ok": true,
+      "table_rows": 1,
+      "heading": "Evidence"
+    },
+    {
+      "page": "audit",
+      "ok": true,
+      "table_rows": 9,
+      "heading": "Audit log"
+    },
+    {
+      "page": "reports",
+      "ok": true,
+      "table_rows": 0,
+      "heading": "Reports"
+    }
+  ],
+  "keyboard_first_focus": "\nSkip to content\n\n  CloudFortress\n  PROFILE: SIMULATION — results are SIMULATED\n  admin1 (admin; *)\n  Sign out\n\noverviewassetsidentitiescontrolsfindingsnetworkeventsincidentsplansjobsexceptionsintegrationsevidenceauditreports\n\n  \n    Sign in\n    Simulation profile uses locally bootstrapped operator accounts (see make bootstrap output). Tokens are kept in memory only.\n    Username \n    Password \n    Sign in\n    \n  \n  Loading…\n\n\n\n",
+  "errors": [],
+  "ok": true
+}

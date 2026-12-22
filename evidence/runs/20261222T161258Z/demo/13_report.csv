@@ -1,0 +1,5 @@
+finding_id,subject,department,severity,status,priority,score,source_class
+F-8be35615257c,environment,IT-Security,critical,closed,P1,9.5,SIMULATED
+F-9a2ae4e916c7,environment,IT-Security,high,closed,P2,7.5,SIMULATED
+F-d784bdef3784,hr-portal,HR,high,open,P2,7.5,SIMULATED
+F-e14afacbdfa0,u.grace,Engineering,medium,open,P3,4.5,SIMULATED

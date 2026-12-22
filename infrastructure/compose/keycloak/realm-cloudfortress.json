@@ -1,0 +1,136 @@
+{
+ "realm": "cloudfortress",
+ "enabled": true,
+ "sslRequired": "external",
+ "bruteForceProtected": true,
+ "accessTokenLifespan": 900,
+ "passwordPolicy": "length(14) and notUsername and passwordHistory(5)",
+ "roles": {
+  "realm": [
+   {
+    "name": "admin",
+    "description": "CloudFortress admin"
+   },
+   {
+    "name": "analyst",
+    "description": "CloudFortress analyst"
+   },
+   {
+    "name": "operator",
+    "description": "CloudFortress operator"
+   },
+   {
+    "name": "approver",
+    "description": "CloudFortress approver"
+   },
+   {
+    "name": "auditor",
+    "description": "CloudFortress auditor"
+   },
+   {
+    "name": "service",
+    "description": "CloudFortress service"
+   }
+  ]
+ },
+ "groups": [
+  {
+   "name": "Engineering",
+   "attributes": {
+    "department": [
+     "Engineering"
+    ]
+   }
+  },
+  {
+   "name": "IT-Security",
+   "attributes": {
+    "department": [
+     "IT-Security"
+    ]
+   }
+  },
+  {
+   "name": "Finance",
+   "attributes": {
+    "department": [
+     "Finance"
+    ]
+   }
+  },
+  {
+   "name": "HR",
+   "attributes": {
+    "department": [
+     "HR"
+    ]
+   }
+  },
+  {
+   "name": "Operations",
+   "attributes": {
+    "department": [
+     "Operations"
+    ]
+   }
+  }
+ ],
+ "requiredActions": [
+  {
+   "alias": "CONFIGURE_TOTP",
+   "name": "Configure OTP",
+   "providerId": "CONFIGURE_TOTP",
+   "enabled": true,
+   "defaultAction": true
+  }
+ ],
+ "clients": [
+  {
+   "clientId": "cloudfortress-ui",
+   "publicClient": true,
+   "standardFlowEnabled": true,
+   "directAccessGrantsEnabled": false,
+   "redirectUris": [
+    "http://127.0.0.1:8000/ui/*"
+   ],
+   "webOrigins": [
+    "http://127.0.0.1:8000"
+   ],
+   "attributes": {
+    "pkce.code.challenge.method": "S256"
+   },
+   "protocolMappers": [
+    {
+     "name": "audience",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-audience-mapper",
+     "config": {
+      "included.custom.audience": "cloudfortress-api",
+      "access.token.claim": "true"
+     }
+    },
+    {
+     "name": "departments",
+     "protocol": "openid-connect",
+     "protocolMapper": "oidc-usermodel-attribute-mapper",
+     "config": {
+      "user.attribute": "department",
+      "claim.name": "departments",
+      "multivalued": "true",
+      "access.token.claim": "true",
+      "jsonType.label": "String"
+     }
+    }
+   ]
+  },
+  {
+   "clientId": "cloudfortress-collector",
+   "publicClient": false,
+   "serviceAccountsEnabled": true,
+   "standardFlowEnabled": false,
+   "clientAuthenticatorType": "client-secret"
+  }
+ ],
+ "users": [],
+ "_comment": "Users are created by scripts/keycloak_bootstrap.sh with generated passwords; none are stored here. NOT IMPORTED in recorded environment."
+}

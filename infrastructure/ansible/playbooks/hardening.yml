@@ -1,0 +1,5 @@
+# Lab hardening baseline. Run ONLY against isolated lab hosts, always first with --check --diff.
+- name: CloudFortress lab hardening baseline
+  hosts: lab_linux
+  become: true
+  roles: [hardening]

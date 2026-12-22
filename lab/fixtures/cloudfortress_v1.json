@@ -1,0 +1,4 @@
+{"schema": "cloudfortress-v1", "findings": [
+ {"host": "fin-ledger-api.lab.internal", "rule_id": "sca:CVE-2099-0001", "title": "Vulnerable dependency (synthetic CVE id)", "severity": "high",
+  "cvss": 8.1, "epss": 0.42, "kev": false, "enrichment_source": "fixture:synthetic-epss-snapshot (not authoritative)", "source": "sca-fixture"},
+ {"host": "hr-portal.lab.internal", "rule_id": "sca:CVE-2099-0002", "title": "Dependency with unknown exploitability", "severity": "medium"}]}

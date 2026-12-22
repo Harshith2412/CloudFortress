@@ -1,0 +1,30 @@
+
+PLAY [Restore approved permissions on designated lab files] ********************
+
+TASK [Refuse to operate outside a lab runtime directory] ***********************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Stat designated file] ****************************************************
+ok: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+[WARNING]: Platform linux on host localhost is using the discovered Python
+interpreter at /usr/bin/python3.12, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+TASK [Restore approved mode] ***************************************************
+ok: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+
+TASK [Postcondition — mode equals approved mode] *******************************
+ok: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+
+TASK [Assert postcondition (skipped in check mode)] ****************************
+skipping: [localhost] => (item={'changed': False, 'stat': {'exists': True, 'path': '<tmp-lab>/lab/runtime/etc/build/signing.conf', 'mode': '0600', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 25, 'inode': 442508, 'dev': 65024, 'nlink': 1, 'atime': 1797956156.1855412, 'mtime': 1797956152.8993688, 'ctime': 1797956155.9975412, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '831a127be5811c65c2499be83c72cc50d5d0dea4', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '3103269709', 'attributes': ['extents'], 'attr_flags': 'e'}, 'invocation': {'module_args': {'path': '<tmp-lab>/lab/runtime/etc/build/signing.conf', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': 'etc/build/signing.conf', 'mode': '0600'}, 'ansible_loop_var': 'item'}) 
+skipping: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=1    rescued=0    ignored=0   
+

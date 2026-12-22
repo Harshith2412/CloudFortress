@@ -1,0 +1,20 @@
+id: RB-10-backup-restore-failure
+title: Failed backup or restore
+trigger_events:
+- backup_failed
+default_severity: high
+trigger: OPS-01/OPS-02 failure
+triage_checks: Check backup age and manifest checksum; test restore into isolated
+  location
+containment_workflows:
+- restore-dataset-from-backup
+approval: Approver role required for any workflow not marked pre_approved; incident
+  owner records decision
+evidence_retention: Job evidence, assessment runs and audit events retained 1 year
+  in lab policy; secrets never stored
+recovery_validation: Independent policy re-evaluation of the related controls must
+  pass before closure
+escalation: Unresolved after SLA or failed rollback -> security lead; needs_attention
+  jobs block dependent actions
+lessons_learned: Record root cause, control gap and catalog/test change in the incident
+  timeline before closing

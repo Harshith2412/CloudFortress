@@ -1,0 +1,29 @@
+flowchart LR
+  INET(("Internet<br/>(never scanned)")) -. "deny all inbound" .-> DMZ
+  subgraph DMZ["dmz 10.70/16"]
+    VPNGW[net-vpn-gw]
+  end
+  subgraph VPN["vpn 10.40.0/24"]
+    PEERS[scoped peers]
+  end
+  subgraph USER["user 10.10/16"]
+    WS[workstations]
+  end
+  subgraph APP["app 10.20/16"]
+    APIS[internal APIs / servers]
+  end
+  subgraph DBZ["db 10.30/16"]
+    DBS[(databases)]
+  end
+  subgraph MGMT["mgmt 10.50/16 — trust boundary: admin plane"]
+    CPL[cf-control-plane] --- IDP[idp-01] --- BAS[sec-bastion-01] --- SIEM[sec-siem-01]
+  end
+  subgraph ASSESS["assess 10.60/16 — isolated"]
+    SCN[assess-scanner-01]
+  end
+  USER -- "R1 443" --> APP
+  VPN -- "R5 443" --> APP
+  APP -- "R2 5432" --> DBZ
+  MGMT -- "R3 22 / R4 9100" --> USER & APP & DBZ
+  APP -- "R6 3128 proxy" --> EGR[egress-proxy]
+  ASSESS -. "allowlisted lab targets only; no path to mgmt (NET-09)" .-> APP

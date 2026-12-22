@@ -1,0 +1,15 @@
+{
+  "OPS-05": [
+    {
+      "control_id": "OPS-05",
+      "control_version": "1.0",
+      "subject": "hr-portal",
+      "status": "fail",
+      "reason": "running v3-local-edit != approved v3",
+      "source_class": "SIMULATED",
+      "evidence_id": "EV-96eb03c345b946be",
+      "evaluated_at": "2026-12-01T09:00:00"
+    }
+  ],
+  "run": "RUN-3e5ba3ab9a"
+}

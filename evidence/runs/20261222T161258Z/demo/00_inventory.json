@@ -1,0 +1,553 @@
+{
+  "total": 22,
+  "offset": 0,
+  "limit": 500,
+  "items": [
+    {
+      "id": "AST-001",
+      "external_id": "nwf:eng-ws-01",
+      "name": "eng-ws-01",
+      "asset_type": "workstation",
+      "department": "Engineering",
+      "owner": "u.ada",
+      "criticality": 2,
+      "zone": "user",
+      "os": "Ubuntu 24.04",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.10.0.11",
+        "hostname": "eng-ws-01.lab.internal",
+        "listeners": [
+          22
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-002",
+      "external_id": "nwf:eng-ws-02",
+      "name": "eng-ws-02",
+      "asset_type": "workstation",
+      "department": "Engineering",
+      "owner": "u.lin",
+      "criticality": 2,
+      "zone": "user",
+      "os": "Ubuntu 24.04",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.10.0.12",
+        "hostname": "eng-ws-02.lab.internal",
+        "listeners": [
+          22
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-003",
+      "external_id": "nwf:eng-build-01",
+      "name": "eng-build-01",
+      "asset_type": "server",
+      "department": "Engineering",
+      "owner": "u.ada",
+      "criticality": 4,
+      "zone": "app",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.13",
+        "hostname": "eng-build-01.lab.internal",
+        "listeners": [
+          22,
+          8080
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-004",
+      "external_id": "nwf:eng-git-01",
+      "name": "eng-git-01",
+      "asset_type": "server",
+      "department": "Engineering",
+      "owner": "u.lin",
+      "criticality": 5,
+      "zone": "app",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.14",
+        "hostname": "eng-git-01.lab.internal",
+        "listeners": [
+          22,
+          443
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-005",
+      "external_id": "nwf:fin-ws-01",
+      "name": "fin-ws-01",
+      "asset_type": "workstation",
+      "department": "Finance",
+      "owner": "u.omar",
+      "criticality": 2,
+      "zone": "user",
+      "os": "Windows 11 23H2",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.10.0.15",
+        "hostname": "fin-ws-01.lab.internal",
+        "listeners": [],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-006",
+      "external_id": "nwf:fin-ledger-api",
+      "name": "fin-ledger-api",
+      "asset_type": "api",
+      "department": "Finance",
+      "owner": "u.omar",
+      "criticality": 5,
+      "zone": "app",
+      "os": null,
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.16",
+        "hostname": "fin-ledger-api.lab.internal",
+        "listeners": [
+          443
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-007",
+      "external_id": "nwf:fin-db-01",
+      "name": "fin-db-01",
+      "asset_type": "database",
+      "department": "Finance",
+      "owner": "u.omar",
+      "criticality": 5,
+      "zone": "db",
+      "os": "Rocky Linux 9",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.30.0.17",
+        "hostname": "fin-db-01.lab.internal",
+        "listeners": [
+          5432
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-008",
+      "external_id": "nwf:hr-ws-01",
+      "name": "hr-ws-01",
+      "asset_type": "workstation",
+      "department": "HR",
+      "owner": "u.mira",
+      "criticality": 2,
+      "zone": "user",
+      "os": "Windows 11 23H2",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.10.0.18",
+        "hostname": "hr-ws-01.lab.internal",
+        "listeners": [],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-009",
+      "external_id": "nwf:hr-portal",
+      "name": "hr-portal",
+      "asset_type": "api",
+      "department": "HR",
+      "owner": "u.mira",
+      "criticality": 4,
+      "zone": "app",
+      "os": null,
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.19",
+        "hostname": "hr-portal.lab.internal",
+        "listeners": [
+          443
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-010",
+      "external_id": "nwf:hr-db-01",
+      "name": "hr-db-01",
+      "asset_type": "database",
+      "department": "HR",
+      "owner": "u.mira",
+      "criticality": 5,
+      "zone": "db",
+      "os": "Rocky Linux 9",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.30.0.20",
+        "hostname": "hr-db-01.lab.internal",
+        "listeners": [
+          5432
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-011",
+      "external_id": "nwf:ops-ws-01",
+      "name": "ops-ws-01",
+      "asset_type": "workstation",
+      "department": "Operations",
+      "owner": "u.tariq",
+      "criticality": 2,
+      "zone": "user",
+      "os": "Ubuntu 24.04",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.10.0.21",
+        "hostname": "ops-ws-01.lab.internal",
+        "listeners": [],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-012",
+      "external_id": "nwf:ops-scada-gw",
+      "name": "ops-scada-gw",
+      "asset_type": "server",
+      "department": "Operations",
+      "owner": "u.tariq",
+      "criticality": 4,
+      "zone": "app",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.22",
+        "hostname": "ops-scada-gw.lab.internal",
+        "listeners": [
+          22,
+          502
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-013",
+      "external_id": "nwf:sec-siem-01",
+      "name": "sec-siem-01",
+      "asset_type": "server",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 5,
+      "zone": "mgmt",
+      "os": "Ubuntu 24.04",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.23",
+        "hostname": "sec-siem-01.lab.internal",
+        "listeners": [
+          22,
+          1514,
+          55000
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-014",
+      "external_id": "nwf:sec-bastion-01",
+      "name": "sec-bastion-01",
+      "asset_type": "server",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 5,
+      "zone": "mgmt",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.24",
+        "hostname": "sec-bastion-01.lab.internal",
+        "listeners": [
+          22
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-015",
+      "external_id": "nwf:net-fw-01",
+      "name": "net-fw-01",
+      "asset_type": "network_device",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 5,
+      "zone": "mgmt",
+      "os": "OPNsense 25.1",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.25",
+        "hostname": "net-fw-01.lab.internal",
+        "listeners": [
+          443
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-016",
+      "external_id": "nwf:net-vpn-gw",
+      "name": "net-vpn-gw",
+      "asset_type": "vpn_gateway",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 4,
+      "zone": "dmz",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.70.0.26",
+        "hostname": "net-vpn-gw.lab.internal",
+        "listeners": [
+          51820
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-017",
+      "external_id": "nwf:net-ids-01",
+      "name": "net-ids-01",
+      "asset_type": "sensor",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 3,
+      "zone": "mgmt",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.27",
+        "hostname": "net-ids-01.lab.internal",
+        "listeners": [],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-018",
+      "external_id": "nwf:idp-01",
+      "name": "idp-01",
+      "asset_type": "server",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 5,
+      "zone": "mgmt",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.28",
+        "hostname": "idp-01.lab.internal",
+        "listeners": [
+          8443
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-019",
+      "external_id": "nwf:assess-scanner-01",
+      "name": "assess-scanner-01",
+      "asset_type": "server",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 3,
+      "zone": "assess",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.60.0.29",
+        "hostname": "assess-scanner-01.lab.internal",
+        "listeners": [],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-020",
+      "external_id": "nwf:backup-01",
+      "name": "backup-01",
+      "asset_type": "server",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 4,
+      "zone": "mgmt",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.50.0.30",
+        "hostname": "backup-01.lab.internal",
+        "listeners": [
+          22
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-021",
+      "external_id": "nwf:ops-legacy-nas",
+      "name": "ops-legacy-nas",
+      "asset_type": "server",
+      "department": "Operations",
+      "owner": null,
+      "criticality": 3,
+      "zone": "app",
+      "os": "Debian 12",
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "SIMULATED",
+      "attributes": {
+        "ip": "10.20.0.31",
+        "hostname": "ops-legacy-nas.lab.internal",
+        "listeners": [
+          22,
+          445
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    },
+    {
+      "id": "AST-022",
+      "external_id": "nwf:cf-control-plane",
+      "name": "cf-control-plane",
+      "asset_type": "service",
+      "department": "IT-Security",
+      "owner": "u.sam",
+      "criticality": 5,
+      "zone": "mgmt",
+      "os": null,
+      "environment": "prod",
+      "lifecycle": "active",
+      "runtime_class": "LIVE_LOCAL",
+      "attributes": {
+        "ip": "10.50.0.32",
+        "hostname": "cf-control-plane.lab.internal",
+        "listeners": [
+          8000
+        ],
+        "quarantined": false,
+        "config_version": "v3"
+      },
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# CloudFortress Compose deployment. NOT RUN in the recorded environment (no container runtime available).
+# Profiles:  local-core = control plane + PostgreSQL + Keycloak ;  local-extended = + Prometheus + Grafana
+# All ports bind to loopback. Secrets come from .env (see .env.example) — never committed.
+# Image tags are pinned; digests could not be resolved here (registry not reachable) — pin @sha256 before use.
+name: cloudfortress
+networks:
+  cf_mgmt: {internal: false}
+  cf_data: {internal: true}
+volumes: {pgdata: {}, cfdata: {}, promdata: {}}
+services:
+  postgres:
+    profiles: [local-core, local-extended]
+    image: postgres:16.6-alpine
+    environment: {POSTGRES_DB: cloudfortress, POSTGRES_USER: cloudfortress, POSTGRES_PASSWORD: "${CF_PG_PASSWORD:?set CF_PG_PASSWORD}"}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    networks: [cf_data]
+    healthcheck: {test: ["CMD", "pg_isready", "-U", "cloudfortress"], interval: 10s, retries: 5}
+  keycloak:
+    profiles: [local-core, local-extended]
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: ["start-dev", "--import-realm", "--http-port=8080"]
+    environment: {KC_BOOTSTRAP_ADMIN_USERNAME: "${KC_ADMIN_USER:?}", KC_BOOTSTRAP_ADMIN_PASSWORD: "${KC_ADMIN_PASSWORD:?}"}
+    volumes: [./infrastructure/compose/keycloak:/opt/keycloak/data/import:ro]
+    ports: ["127.0.0.1:8080:8080"]
+    networks: [cf_mgmt]
+  cf-api:
+    profiles: [local-core, local-extended]
+    build: {context: ., dockerfile: infrastructure/Dockerfile}
+    image: cloudfortress:0.1.0
+    depends_on: {postgres: {condition: service_healthy}, keycloak: {condition: service_started}}
+    environment:
+      CF_PROFILE: local-core
+      CF_AUTH_MODE: oidc
+      CF_DATABASE_URL: "postgresql+psycopg://cloudfortress:${CF_PG_PASSWORD}@postgres:5432/cloudfortress"
+      CF_OIDC_ISSUER: "http://keycloak:8080/realms/cloudfortress"
+      CF_OIDC_JWKS_URL: "http://keycloak:8080/realms/cloudfortress/protocol/openid-connect/certs"
+      CF_OIDC_AUDIENCE: cloudfortress-api
+    volumes: [cfdata:/data]
+    ports: ["127.0.0.1:8000:8000"]
+    networks: [cf_mgmt, cf_data]
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+  prometheus:
+    profiles: [local-extended]
+    image: prom/prometheus:v2.55.1
+    volumes: [./infrastructure/compose/prometheus.yml:/etc/prometheus/prometheus.yml:ro, promdata:/prometheus]
+    secrets: [cf_metrics_token]
+    ports: ["127.0.0.1:9090:9090"]
+    networks: [cf_mgmt]
+  grafana:
+    profiles: [local-extended]
+    image: grafana/grafana-oss:11.3.1
+    environment: {GF_SECURITY_ADMIN_PASSWORD: "${GF_ADMIN_PASSWORD:?}", GF_AUTH_ANONYMOUS_ENABLED: "false"}
+    volumes: [./infrastructure/compose/grafana/provisioning:/etc/grafana/provisioning:ro]
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [cf_mgmt]
+secrets:
+  cf_metrics_token: {file: ./.secrets/metrics_token}

@@ -1,0 +1,14 @@
+
+PLAY [Restore approved permissions on designated lab files] ********************
+
+TASK [Refuse to operate outside a lab runtime directory] ***********************
+fatal: [localhost]: FAILED! => {
+    "assertion": "'/lab' in lab_root or 'runtime' in lab_root",
+    "changed": false,
+    "evaluated_to": false,
+    "msg": "lab_root must be an explicit lab runtime directory"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

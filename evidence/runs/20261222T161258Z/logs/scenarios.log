@@ -1,0 +1,35 @@
+SC-01 PASS Duplicate inventory ingestion reconciles the same asset
+SC-02 PASS Unowned asset detected
+SC-03 PASS Unauthorized user detected and disabled
+SC-04 PASS Privilege drift detected and corrected
+SC-05 PASS Expired access grant rejected
+SC-06 PASS Dormant identity reported
+SC-07 PASS Invalid, expired or wrongly scoped token denied
+SC-08 PASS Cross-department API access denied
+SC-09 PASS Non-approver cannot approve a change
+SC-10 PASS Operator cannot bypass approval through direct API
+SC-11 PASS Approval invalidated by changed plan
+SC-12 PASS Network policy blocks unauthorized test connectivity
+SC-13 PASS Network configuration drift restored
+SC-14 PASS Revoked test peer loses simulated access
+SC-15 PASS Missing endpoint heartbeat produces alert
+SC-16 PASS Test endpoint quarantine and release verified
+SC-17 PASS Approved vulnerability report ingested and deduplicated
+SC-18 PASS Missing exploitability data retained as unknown
+SC-19 PASS Risk priority changes with documented asset criticality
+SC-20 PASS Overdue remediation appears in SLA queue
+SC-21 PASS Finding reopens when failed verification recurs
+SC-22 PASS Certificate expiry detected and renewal validated
+SC-23 PASS Secret rotation completes without leaking secret values
+SC-24 PASS Synthetic sensitive-data canary produces evidence
+SC-25 PASS Configuration hardening drift detected and remediated
+SC-26 PASS Backup restored and contents verified
+SC-27 PASS Connector timeout handled with bounded retry
+SC-28 PASS Duplicate job submission does not repeat change
+SC-29 PASS Injected postcondition failure triggers rollback and re-check
+SC-30 PASS Out-of-scope assessment target rejected
+SC-31 PASS Evidence hash mismatch detected
+SC-32 PASS Unknown/unavailable control source never reported as pass
+{"total": 32, "pass": 32, "fail": 0, "skipped": 0}
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa

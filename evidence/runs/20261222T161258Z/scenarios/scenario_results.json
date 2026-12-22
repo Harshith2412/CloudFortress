@@ -1,0 +1,1906 @@
+{
+  "summary": {
+    "total": 32,
+    "pass": 32,
+    "fail": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "id": "SC-01",
+      "title": "Duplicate inventory ingestion reconciles the same asset",
+      "expected": "second NetBox import creates 0 new assets",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "first": {
+          "created": 1,
+          "merged": 1,
+          "rejected": []
+        },
+        "second": {
+          "created": 0,
+          "merged": 2,
+          "rejected": []
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/inventory/import",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/inventory/import",
+          "status": 200
+        }
+      ],
+      "seconds": 1.311,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-02",
+      "title": "Unowned asset detected",
+      "expected": "AST-021 listed as unowned; reconcile workflow assigns owner",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "before": [
+          "AST-021"
+        ],
+        "after": [],
+        "job": "succeeded"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/inventory/issues",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-035eb80e7028/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-035eb80e7028/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-ed97d1477528",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/inventory/sync",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/inventory/issues",
+          "status": 200
+        }
+      ],
+      "seconds": 0.753,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-03",
+      "title": "Unauthorized user detected and disabled",
+      "expected": "IAM-01 fails for u.shadow; disable workflow succeeds; IAM-01 n/a",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "job": "succeeded",
+        "after": [
+          "not_applicable"
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-ffc7986142e9/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-ffc7986142e9/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-c11683835c93",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 1.007,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-04",
+      "title": "Privilege drift detected and corrected",
+      "expected": "IAM-08 fail -> remove membership -> IAM-08 pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "before": "fail",
+        "after": "pass"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-b97a38b7d782/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-b97a38b7d782/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-83a1aa6a15d7",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.977,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-05",
+      "title": "Expired access grant rejected",
+      "expected": "IAM-05 fails for expired GRT-002",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "IAM-05/GRT-002": [
+          "fail"
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.692,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-06",
+      "title": "Dormant identity reported",
+      "expected": "IAM-06 fails for u.grace (40 days)",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "fails": [
+          {
+            "control_id": "IAM-06",
+            "control_version": "1.0",
+            "subject": "u.grace",
+            "status": "fail",
+            "reason": "dormant: last login 40d ago (>30)",
+            "source_class": "SIMULATED",
+            "evidence_id": "EV-61e75d16741140e9",
+            "evaluated_at": "2026-12-01T09:00:00"
+          }
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.76,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-07",
+      "title": "Invalid, expired or wrongly scoped token denied",
+      "expected": "401 for garbage/tampered, 404 for out-of-department object",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "garbage": 401,
+        "tampered": 401,
+        "cross_scope": 404
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "analyst-fin",
+          "call": "GET /api/v1/assets/AST-001",
+          "status": 404
+        }
+      ],
+      "seconds": 0.643,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-08",
+      "title": "Cross-department API access denied",
+      "expected": "Finance analyst sees only Finance assets",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "departments_visible": [
+          "Finance"
+        ],
+        "eng_operator_plans_hr": 403
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "analyst-fin",
+          "call": "GET /api/v1/assets",
+          "status": 200
+        },
+        {
+          "actor": "operator-eng",
+          "call": "POST /api/v1/plans",
+          "status": 403
+        }
+      ],
+      "seconds": 0.699,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-09",
+      "title": "Non-approver cannot approve a change",
+      "expected": "403 for operator/analyst/admin",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "operator1": 403,
+        "analyst1": 403,
+        "admin1": 403
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-44bc0a77f668/approvals",
+          "status": 403
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/plans/PLN-44bc0a77f668/approvals",
+          "status": 403
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/plans/PLN-44bc0a77f668/approvals",
+          "status": 403
+        }
+      ],
+      "seconds": 0.709,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-10",
+      "title": "Operator cannot bypass approval through direct API",
+      "expected": "execute unapproved medium-risk plan -> 409",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "status": 409,
+        "body": {
+          "error": "plan not executable (status pending_approval)"
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-c7188a7c851e/execute",
+          "status": 409
+        }
+      ],
+      "seconds": 0.656,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-11",
+      "title": "Approval invalidated by changed plan",
+      "expected": "revision -> v2 pending; execute -> 409",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "v2_status": "pending_approval",
+        "execute": 409
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-03b69ba9369c/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "PUT /api/v1/plans/PLN-03b69ba9369c",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-03b69ba9369c/execute",
+          "status": 409
+        }
+      ],
+      "seconds": 0.705,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-12",
+      "title": "Network policy blocks unauthorized test connectivity",
+      "expected": "NET-01/02/09 pass on baseline; fail after rogue allow",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "baseline": {
+          "NET-01": "pass",
+          "NET-02": "pass",
+          "NET-09": "pass"
+        },
+        "after_rogue_rule": "fail"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.899,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-13",
+      "title": "Network configuration drift restored",
+      "expected": "NET-08 fail -> restore-firewall-policy -> pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "job": "JOB-07bf95192d32"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-a0c1bc7b11ad/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-a0c1bc7b11ad/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-07bf95192d32",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.942,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-14",
+      "title": "Revoked test peer loses simulated access",
+      "expected": "PEER-omar expired: NET-07 fail -> removed -> pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "before": [
+          "fail"
+        ],
+        "after": [
+          "pass"
+        ],
+        "job": "succeeded"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-568a6e769228/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-568a6e769228/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-0f7e0219f6dd",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.976,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-15",
+      "title": "Missing endpoint heartbeat produces alert",
+      "expected": "monitor opens RB-05 incident",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "monitor": {
+          "accepted": 1,
+          "duplicates": 0,
+          "invalid": [],
+          "incidents": [
+            "INC-9593b8bf45"
+          ]
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/clock",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/monitor",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/incidents",
+          "status": 200
+        }
+      ],
+      "seconds": 0.742,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-16",
+      "title": "Test endpoint quarantine and release verified",
+      "expected": "quarantine ok; release ok; END-10 pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "quarantine": "JOB-699ed4f7b85a",
+        "release": "JOB-8110d147d5f8"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-6a4dc3c1b20b/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-6a4dc3c1b20b/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-699ed4f7b85a",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-3e63dd5833c5/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-3e63dd5833c5/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-8110d147d5f8",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.85,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-17",
+      "title": "Approved vulnerability report ingested and deduplicated",
+      "expected": "2 created, 1 rejected out-of-scope; re-ingest dedups 2",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "first": {
+          "parsed": 3,
+          "created": 2,
+          "deduplicated": 0,
+          "rejected": [
+            {
+              "host": "203.0.113.10",
+              "reason": "203.0.113.10 not in exact allowlist"
+            }
+          ]
+        },
+        "second": {
+          "parsed": 3,
+          "created": 0,
+          "deduplicated": 2,
+          "rejected": [
+            {
+              "host": "203.0.113.10",
+              "reason": "203.0.113.10 not in exact allowlist"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/findings/import",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/findings/import",
+          "status": 200
+        }
+      ],
+      "seconds": 0.631,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-18",
+      "title": "Missing exploitability data retained as unknown",
+      "expected": "EPSS/KEV None; exploit_basis unknown; confidence partial",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "components": {
+          "base": 5.0,
+          "base_source": "severity_proxy",
+          "criticality_factor": 1.0,
+          "exposure_factor": 1.0,
+          "exploit_bonus": 0.0,
+          "exploit_basis": "unknown",
+          "raw": 5.0,
+          "unknown_inputs": [
+            "cvss",
+            "epss",
+            "kev"
+          ],
+          "confidence": "partial"
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/findings/import",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/findings",
+          "status": 200
+        }
+      ],
+      "seconds": 0.634,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-19",
+      "title": "Risk priority changes with documented asset criticality",
+      "expected": "same rule scores higher on crit-5 dmz than crit-2 user",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "eng-ws-01": {
+          "score": 4.24,
+          "priority": "P3",
+          "components": {
+            "base": 5.3,
+            "base_source": "cvss",
+            "criticality_factor": 0.8,
+            "exposure_factor": 1.0,
+            "exploit_bonus": 0.0,
+            "exploit_basis": "unknown",
+            "raw": 4.24,
+            "unknown_inputs": [
+              "epss",
+              "kev"
+            ],
+            "confidence": "partial"
+          },
+          "policy_version": "RISK-1.0"
+        },
+        "net-vpn-gw": {
+          "score": 6.36,
+          "priority": "P3",
+          "components": {
+            "base": 5.3,
+            "base_source": "cvss",
+            "criticality_factor": 1.0,
+            "exposure_factor": 1.2,
+            "exploit_bonus": 0.0,
+            "exploit_basis": "unknown",
+            "raw": 6.36,
+            "unknown_inputs": [
+              "epss",
+              "kev"
+            ],
+            "confidence": "partial"
+          },
+          "policy_version": "RISK-1.0"
+        },
+        "scan": {
+          "parsed": 1,
+          "created": 1,
+          "deduplicated": 0,
+          "rejected": []
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/scans/eng-ws-01",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/findings",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "analyst1",
+          "call": "POST /api/v1/findings/import",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/findings",
+          "status": 200
+        }
+      ],
+      "seconds": 0.673,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-20",
+      "title": "Overdue remediation appears in SLA queue",
+      "expected": "after SLA passes, reevaluate-exceptions escalates; VUL-05 pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "before_fail": 1,
+        "job": {
+          "approval": "APR-9c516110532e",
+          "plan_version": 1,
+          "evidence": "EV-491545a6a0a54de4",
+          "verification": "controls pass",
+          "expired": [],
+          "escalated": [
+            "F-ef24dc124af5"
+          ]
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/scans/fin-db-01",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/clock",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-f0446e2acb13/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-f0446e2acb13/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-b9d97cd07a53",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 1.17,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-21",
+      "title": "Finding reopens when failed verification recurs",
+      "expected": "closed finding reopens after drift returns",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "history": [
+          {
+            "at": "2026-12-01T09:00:00",
+            "status": "open",
+            "run": "RUN-cb6b10542e"
+          },
+          {
+            "at": "2026-12-01T09:00:00",
+            "status": "closed",
+            "run": "RUN-692c1753c8",
+            "verified_by_reassessment": true
+          },
+          {
+            "at": "2026-12-01T09:00:00",
+            "status": "reopened",
+            "run": "RUN-b84a9bba5a"
+          }
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-49d65a12d76d/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-49d65a12d76d/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-7075d10a1726",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/findings",
+          "status": 200
+        }
+      ],
+      "seconds": 1.081,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-22",
+      "title": "Certificate expiry detected and renewal validated",
+      "expected": "SEC-05 fail -> renew (real lab CA) -> pass",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "job": {
+          "approval": "APR-92b61b2f3966",
+          "plan_version": 1,
+          "evidence": "EV-6afdc74564244a3b",
+          "verification": "controls pass; file verify chain=True days=90",
+          "serial": "682d5c8012968308dff202cc644f6c075888ad90",
+          "not_after": "2027-03-01T09:00:00+00:00",
+          "source_class": "LIVE_LOCAL"
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-97a24406d15c/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-97a24406d15c/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-be6b13ef1477",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.924,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-23",
+      "title": "Secret rotation completes without leaking secret values",
+      "expected": "consumers updated; SEC-04 pass",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "job": {
+          "approval": "APR-d6f2f2cd4a66",
+          "plan_version": 1,
+          "evidence": "EV-62304f56d5784cfe",
+          "verification": "controls pass; stale consumers=[]; version present=True",
+          "new_version": 4,
+          "fingerprint": "370b0c6ac432"
+        },
+        "SEC-04": "1 evidence items clean"
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-a1feffe0ed16/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-a1feffe0ed16/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-99f4aba10f36",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.807,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-24",
+      "title": "Synthetic sensitive-data canary produces evidence",
+      "expected": "canary in /public detected by real file scan",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "scan": {
+          "hits": 1,
+          "unauthorized": [
+            {
+              "path": "/public/exports",
+              "file": "canary.txt",
+              "token_suffix": "f469",
+              "authorized": false
+            }
+          ],
+          "evidence": "EV-ec0fb01e07894a02",
+          "source_class": "LIVE_LOCAL",
+          "events": {
+            "accepted": 1,
+            "duplicates": 0,
+            "invalid": [],
+            "incidents": [
+              "INC-f2cba394ca"
+            ]
+          }
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/dlp/canary",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/dlp/scan",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.73,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-25",
+      "title": "Configuration hardening drift detected and remediated",
+      "expected": "END-08 fail -> restore perms -> pass",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "before": [
+          "fail"
+        ],
+        "after": [
+          "pass"
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-fe392971cd7e/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-fe392971cd7e/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-b393283b7c15",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 1.132,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-26",
+      "title": "Backup restored and contents verified",
+      "expected": "dataset restored from encrypted backup; 500 records; sha match",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "result": {
+          "approval": "APR-5715ecd46428",
+          "plan_version": 1,
+          "evidence": "EV-683a24b275994006",
+          "verification": "records=500/500 sha_match=True",
+          "backup": "fin-ledger-sample-1797956012099",
+          "restore_seconds": 0.0013,
+          "records": 500,
+          "source_class": "LIVE_LOCAL"
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-68c67d036993/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-68c67d036993/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-8f629c586f5a",
+          "status": 200
+        }
+      ],
+      "seconds": 0.766,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-27",
+      "title": "Connector timeout handled with bounded retry",
+      "expected": "2 injected timeouts then success; 5 -> failed after 3 attempts",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "recovered": [
+          "succeeded",
+          3
+        ],
+        "exhausted": [
+          "failed",
+          3
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/hooks",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-e4e6f12bc654/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-e4e6f12bc654/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-ff24ee9f84ab",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/hooks",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-061e6abe64bd/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-061e6abe64bd/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-0ec0649b17c5",
+          "status": 200
+        }
+      ],
+      "seconds": 1.824,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-28",
+      "title": "Duplicate job submission does not repeat change",
+      "expected": "same Idempotency-Key returns same job; 1 change-log entry",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "codes": [
+          201,
+          200
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-7ac3f4bc87b0/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-7ac3f4bc87b0/execute",
+          "status": 201
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-7ac3f4bc87b0/execute",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs",
+          "status": 200
+        }
+      ],
+      "seconds": 0.752,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-29",
+      "title": "Injected postcondition failure triggers rollback and re-check",
+      "expected": "job rolled_back; drift still detected afterwards",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "steps": [
+          [
+            "revalidate",
+            "ok"
+          ],
+          [
+            "snapshot",
+            "ok"
+          ],
+          [
+            "apply",
+            "ok"
+          ],
+          [
+            "verify",
+            "failed"
+          ],
+          [
+            "rollback",
+            "ok"
+          ],
+          [
+            "finish",
+            "rolled_back"
+          ]
+        ],
+        "rollback": [
+          {
+            "strategy": "restore_before_state",
+            "outcome": "rolled_back",
+            "detail": {
+              "restored": "asset snapshot"
+            },
+            "at": "2026-12-01T09:00:00"
+          }
+        ]
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/hooks",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans",
+          "status": 200
+        },
+        {
+          "actor": "approver1",
+          "call": "POST /api/v1/plans/PLN-5495c3b63b8e/approvals",
+          "status": 200
+        },
+        {
+          "actor": "operator1",
+          "call": "POST /api/v1/plans/PLN-5495c3b63b8e/execute",
+          "status": 201
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/jobs/JOB-557d333cc104",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.848,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-30",
+      "title": "Out-of-scope assessment target rejected",
+      "expected": "public IP, metadata IP and unknown host rejected",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "https://198.51.100.7": 422,
+        "http://169.254.169.254/": 422,
+        "intranet.example.com": 422,
+        "hr-portal.lab.internal": 200
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/targets/validate",
+          "status": 422
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/targets/validate",
+          "status": 422
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/targets/validate",
+          "status": 422
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/targets/validate",
+          "status": 200
+        }
+      ],
+      "seconds": 0.584,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-31",
+      "title": "Evidence hash mismatch detected",
+      "expected": "tampered evidence file -> verify mismatch; OPS-03 fail",
+      "source_class": "LIVE_LOCAL",
+      "outcome": "pass",
+      "observed": {
+        "verify": {
+          "id": "EV-fea265ddaf954955",
+          "recorded": "b34861cf465b3735818ad64f3b6ca6ba1918cb6db7ca8b9f44c09e85fac4ec4f",
+          "actual": "1a20499e2487afd4552d78d639bf1cd39e63f00660399fc35d28b0cd21e7c1b4",
+          "match": false
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evidence/EV-fea265ddaf954955/verify",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.785,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    },
+    {
+      "id": "SC-32",
+      "title": "Unknown/unavailable control source never reported as pass",
+      "expected": "Wazuh source unavailable -> END-02 unknown for all",
+      "source_class": "SIMULATED",
+      "outcome": "pass",
+      "observed": {
+        "END-02 statuses": [
+          "unknown"
+        ],
+        "coverage": {
+          "counts": {
+            "pass": 258,
+            "fail": 1,
+            "unknown": 17,
+            "not_applicable": 22,
+            "exception": 0
+          },
+          "evaluations": 298,
+          "denominator": 276,
+          "formula": "pass / (pass + fail + unknown + exception)",
+          "pass_ratio": 0.9348,
+          "controls_evaluated": 60
+        }
+      },
+      "error": null,
+      "api_calls": [
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/seed",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/lab/faults",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "POST /api/v1/assessments",
+          "status": 200
+        },
+        {
+          "actor": "admin1",
+          "call": "GET /api/v1/evaluations",
+          "status": 200
+        }
+      ],
+      "seconds": 0.936,
+      "setup": "fresh isolated instance; seeded deterministic enterprise (seed 2026.12.1)",
+      "cleanup": "instance directory deleted after run"
+    }
+  ]
+}

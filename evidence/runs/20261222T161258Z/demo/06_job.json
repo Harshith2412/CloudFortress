@@ -1,0 +1,75 @@
+{
+  "id": "JOB-62b1fcaaf075",
+  "plan_id": "PLN-76aad55ec095",
+  "idempotency_key": "b94881e671de43ed81b9f2e3b35e6664",
+  "status": "succeeded",
+  "attempts": 1,
+  "lock_key": "target:environment",
+  "requested_by": "operator1",
+  "created_at": "2026-12-01T09:00:00",
+  "finished_at": "2026-12-01T09:00:00",
+  "result": {
+    "approval": "APR-55d28b01f572",
+    "plan_version": 1,
+    "evidence": "EV-59d09ba4b5c442d7",
+    "verification": "controls pass",
+    "rules": 7
+  },
+  "workflow": "restore-firewall-policy",
+  "target": "environment",
+  "steps": [
+    {
+      "seq": 1,
+      "name": "revalidate",
+      "status": "ok",
+      "detail": {
+        "plan_hash": "f71197010005c3dc6870c821b5dc4624b5b1f745ee620407008947a7db011783"
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 2,
+      "name": "snapshot",
+      "status": "ok",
+      "detail": {
+        "keys": [
+          "api_clients_allowed",
+          "api_clients_observed",
+          "baseline_rules",
+          "outbound_blocked",
+          "rules",
+          "sensor_last_report_s",
+          "zones"
+        ]
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 3,
+      "name": "apply",
+      "status": "ok",
+      "detail": {
+        "attempt": 1,
+        "rules": 7
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 4,
+      "name": "verify",
+      "status": "ok",
+      "detail": {
+        "detail": "controls pass"
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 5,
+      "name": "finish",
+      "status": "succeeded",
+      "detail": {},
+      "at": "2026-12-01T09:00:00"
+    }
+  ],
+  "rollbacks": []
+}

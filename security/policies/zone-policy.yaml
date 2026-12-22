@@ -1,0 +1,37 @@
+# Default deny; first match wins. Source of truth: backend/app/simulator/seed.py ZONE_POLICY
+rules:
+- id: R1
+  src: user
+  dst: app
+  port: 443
+  action: allow
+- id: R2
+  src: app
+  dst: db
+  port: 5432
+  action: allow
+- id: R3
+  src: mgmt
+  dst: '*'
+  port: 22
+  action: allow
+- id: R4
+  src: mgmt
+  dst: '*'
+  port: 9100
+  action: allow
+- id: R5
+  src: vpn
+  dst: app
+  port: 443
+  action: allow
+- id: R6
+  src: app
+  dst: egress-proxy
+  port: 3128
+  action: allow
+- id: R99
+  src: '*'
+  dst: '*'
+  port: '*'
+  action: deny

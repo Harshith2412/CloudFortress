@@ -1,0 +1,29 @@
+flowchart TB
+  subgraph Users["People (fictional)"]
+    ADM[Administrators] --- ANA[Analysts] --- OPR[Operators] --- APR[Approvers] --- AUD[Auditors]
+  end
+  subgraph IdZT["Identity & access layer"]
+    KC["Keycloak realm (OIDC, local-core)<br/>Sim login (simulation only)"]
+    WG["WireGuard peers (simulated)"]
+  end
+  subgraph CP["CloudFortress control plane (mgmt zone)"]
+    API["FastAPI API + RBAC/dept scope"]
+    PE["Policy engine (60 controls)"]
+    RK["Risk model RISK-1.0"]
+    ORC["Orchestrator: plan → approve → execute → verify → rollback"]
+    EVD["Evidence store (SHA-256) + hash-chained audit"]
+    DB[("SQLite (verified) / PostgreSQL (NOT_RUN)")]
+    UI["Browser UI + CLI (via API only)"]
+  end
+  subgraph Prov["Providers"]
+    SIM["Deterministic simulator (SIMULATED)"]
+    LL["Local lab backends: PKI, secret store, backup, DLP scan, Ansible lab playbook (LIVE_LOCAL)"]
+    ADP["Parsers: Greenbone XML, Nuclei JSONL, NetBox, GLPI (CONTRACT_TESTED)"]
+  end
+  Users -->|"HTTPS / bearer token"| UI --> API
+  KC -.->|"JWKS: issuer, aud, sig, exp"| API
+  API --> PE & RK & ORC & EVD
+  PE & RK & ORC & EVD --> DB
+  SIM -->|"observations"| PE
+  ORC -->|"approved changes only"| SIM & LL
+  ADP -->|"normalized findings (scope-checked)"| API

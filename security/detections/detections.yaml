@@ -1,0 +1,51 @@
+rules:
+- event_type: agent_heartbeat_missing
+  min_severity: high
+  runbook: RB-05-endpoint-visibility-loss
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: ids_alert
+  min_severity: high
+  runbook: RB-04-suspicious-network-event
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: privilege_change
+  min_severity: high
+  runbook: RB-02-excessive-privilege
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: vpn_peer_unauthorized
+  min_severity: high
+  runbook: RB-03-unauthorized-vpn-peer
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: login_anomaly
+  min_severity: high
+  runbook: RB-01-compromised-user
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: secret_exposure
+  min_severity: high
+  runbook: RB-09-secret-exposure
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: backup_failed
+  min_severity: high
+  runbook: RB-10-backup-restore-failure
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: cert_expiry
+  min_severity: high
+  runbook: RB-08-certificate-expiry
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: config_drift
+  min_severity: high
+  runbook: RB-07-misconfiguration-drift
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)
+- event_type: high_risk_vuln
+  min_severity: high
+  runbook: RB-06-high-risk-vulnerability
+  dedup_window_minutes: 15
+  action: open incident (one per runbook+asset while open)

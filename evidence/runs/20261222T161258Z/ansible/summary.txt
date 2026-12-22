@@ -1,0 +1,6 @@
+syntax hardening exit=0
+syntax lab-file-permissions exit=0
+check exit=0 mode_after=644
+apply exit=0 mode_after=600
+recheck exit=0 changed=0
+guard(lab_root=/) exit=2 (expected non-zero)

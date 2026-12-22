@@ -1,0 +1,345 @@
+{
+  "total": 28,
+  "offset": 0,
+  "limit": 2000,
+  "items": [
+    {
+      "seq": 28,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "assessment.run",
+      "target": "RUN-3e5ba3ab9a",
+      "correlation_id": "6cb64cae759545d2",
+      "detail": {
+        "evaluations": 300
+      },
+      "hash": "23ac47da6399c10b2ed8544447e0afe2aa19299e78c9968a46d6027aeeb2fadc"
+    },
+    {
+      "seq": 27,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "inventory.sync",
+      "target": "inventory",
+      "correlation_id": "6cb64cae759545d2",
+      "detail": {
+        "created": 0,
+        "updated": 1
+      },
+      "hash": "6a23736505d811b949e76f8f18be4152106bf8bc00b41906686315e6244ef3b2"
+    },
+    {
+      "seq": 26,
+      "at": "2026-12-22T16:13:41",
+      "actor": "worker",
+      "action": "job.rolled_back",
+      "target": "JOB-18aedafcf20c",
+      "correlation_id": "2e52b234393c480a",
+      "detail": {
+        "plan": "PLN-12a79840f638"
+      },
+      "hash": "ca72d0de016413349f432a830c504c2d61fc86baa3342659235392fffbf0c5af"
+    },
+    {
+      "seq": 25,
+      "at": "2026-12-22T16:13:41",
+      "actor": "operator1",
+      "action": "job.submit",
+      "target": "JOB-18aedafcf20c",
+      "correlation_id": "2e52b234393c480a",
+      "detail": {
+        "plan": "PLN-12a79840f638",
+        "approval": "APR-a2edddc403d0"
+      },
+      "hash": "74c7d6caa884c39457c7882ff945cb59f7502f79087a3bde858043ea439f67d6"
+    },
+    {
+      "seq": 24,
+      "at": "2026-12-22T16:13:41",
+      "actor": "approver1",
+      "action": "plan.approve",
+      "target": "PLN-12a79840f638",
+      "correlation_id": "c6eb34fa8e6448dc",
+      "detail": {
+        "version": 1,
+        "hash": "3605bd03b9db390153f9f10c028befcca9743a5d70c25fbfe8371d897d799641"
+      },
+      "hash": "5da56f8942fdb28b69ae03525d9bc8579601183c22c0c03b0007fed4a116b703"
+    },
+    {
+      "seq": 23,
+      "at": "2026-12-22T16:13:41",
+      "actor": "operator1",
+      "action": "plan.create",
+      "target": "PLN-12a79840f638",
+      "correlation_id": "0a98a4f7426c4a5a",
+      "detail": {
+        "hash": "3605bd03b9db390153f9f10c028befcca9743a5d70c25fbfe8371d897d799641",
+        "workflow": "restore-app-config"
+      },
+      "hash": "6b55e04a52be50b3b8704978484af34b694180b4d443e3078513c87c62bbb56e"
+    },
+    {
+      "seq": 22,
+      "at": "2026-12-22T16:13:41",
+      "actor": "admin1",
+      "action": "lab.hooks",
+      "target": "environment",
+      "correlation_id": "c825baab7e3b4f0a",
+      "detail": {
+        "fail_postcondition": [
+          "restore-app-config"
+        ],
+        "fail_rollback": [],
+        "transient_failures": 0
+      },
+      "hash": "b943ecc1d2768c0a59a1e0e0a66710f494cd345541721e3c51c84e911313f9e0"
+    },
+    {
+      "seq": 21,
+      "at": "2026-12-22T16:13:41",
+      "actor": "admin1",
+      "action": "lab.fault",
+      "target": "config_drift",
+      "correlation_id": "8450ac595313425c",
+      "detail": {},
+      "hash": "e58c7a0c527c67dc0a0bfdaabfd9413ab14517246b4607d81d376173f5299b3c"
+    },
+    {
+      "seq": 20,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "assessment.run",
+      "target": "RUN-5b3d44dea5",
+      "correlation_id": "5a6e146c6eed41d1",
+      "detail": {
+        "evaluations": 299
+      },
+      "hash": "75c9eeae2bc7c8eaebc4bf341356e47dc444ef0081c007b2a762c59ecc46b41a"
+    },
+    {
+      "seq": 19,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "inventory.sync",
+      "target": "inventory",
+      "correlation_id": "5a6e146c6eed41d1",
+      "detail": {
+        "created": 0,
+        "updated": 0
+      },
+      "hash": "efc70349a49a326508fcce8256bffee789b81765617e6d92ea21289d34203fd3"
+    },
+    {
+      "seq": 18,
+      "at": "2026-12-22T16:13:41",
+      "actor": "auditor1",
+      "action": "auth.login",
+      "target": "auth",
+      "correlation_id": "552a76a3f7fb4e62",
+      "detail": {},
+      "hash": "3484d799af9574fa10a265f536ac4f9daad4d4e21767260796d424d0da8a4b59"
+    },
+    {
+      "seq": 17,
+      "at": "2026-12-22T16:13:41",
+      "actor": "worker",
+      "action": "job.succeeded",
+      "target": "JOB-62b1fcaaf075",
+      "correlation_id": "3e48d963a5554a97",
+      "detail": {
+        "plan": "PLN-76aad55ec095"
+      },
+      "hash": "c7cf783d49cd1625455963b82a216692d856e8a248cfb434395fb89f3e57c9d6"
+    },
+    {
+      "seq": 16,
+      "at": "2026-12-22T16:13:41",
+      "actor": "operator1",
+      "action": "job.submit",
+      "target": "JOB-62b1fcaaf075",
+      "correlation_id": "3e48d963a5554a97",
+      "detail": {
+        "plan": "PLN-76aad55ec095",
+        "approval": "APR-55d28b01f572"
+      },
+      "hash": "1719b012a41d0eb0e5e5ab982432c20972dec704931add55867e41f7f379f7cd"
+    },
+    {
+      "seq": 15,
+      "at": "2026-12-22T16:13:41",
+      "actor": "approver1",
+      "action": "plan.approve",
+      "target": "PLN-76aad55ec095",
+      "correlation_id": "cdcf7856765b49c4",
+      "detail": {
+        "version": 1,
+        "hash": "f71197010005c3dc6870c821b5dc4624b5b1f745ee620407008947a7db011783"
+      },
+      "hash": "2fe9ecf3cc3c0606aeb8d0f9b6c92d768d6b06828d4e3334bebe31101c43c407"
+    },
+    {
+      "seq": 14,
+      "at": "2026-12-22T16:13:41",
+      "actor": "approver1",
+      "action": "auth.login",
+      "target": "auth",
+      "correlation_id": "eb253c675e9e4423",
+      "detail": {},
+      "hash": "7a0993cfc71ea4818a2d49f4c22fda2ae03d548270b0af3ed4f1b2a281c3d059"
+    },
+    {
+      "seq": 13,
+      "at": "2026-12-22T16:13:41",
+      "actor": "operator1",
+      "action": "plan.create",
+      "target": "PLN-76aad55ec095",
+      "correlation_id": "ead99052d97748d7",
+      "detail": {
+        "hash": "f71197010005c3dc6870c821b5dc4624b5b1f745ee620407008947a7db011783",
+        "workflow": "restore-firewall-policy"
+      },
+      "hash": "62dfcd749039dfc8fc45a2f7461d15e1c366c9db815d8498ecfb1af5fc878fef"
+    },
+    {
+      "seq": 12,
+      "at": "2026-12-22T16:13:41",
+      "actor": "operator1",
+      "action": "auth.login",
+      "target": "auth",
+      "correlation_id": "419c41dee66a47fc",
+      "detail": {},
+      "hash": "f53e3487f29cd79ff147b2c94cfe106a5bdedd3576466f908013dbbcbcab8668"
+    },
+    {
+      "seq": 11,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "finding.triage",
+      "target": "F-9a2ae4e916c7",
+      "correlation_id": "3be31a3bb9024b93",
+      "detail": {
+        "owner": "u.sam"
+      },
+      "hash": "57d51d061bb15b10f1c47e4b00f478683d1de4b303793dbfb3f666e2261ace32"
+    },
+    {
+      "seq": 10,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "finding.triage",
+      "target": "F-8be35615257c",
+      "correlation_id": "9c3e15bb12f64e82",
+      "detail": {
+        "owner": "u.sam"
+      },
+      "hash": "e3ab7c52c93a13765599a989aa4ff7446b1ef07bd5274b44934b5b3c926efa65"
+    },
+    {
+      "seq": 9,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "assessment.run",
+      "target": "RUN-8c2beea3aa",
+      "correlation_id": "1d4818d10c7745b3",
+      "detail": {
+        "evaluations": 301
+      },
+      "hash": "a46ac7e93c476805efb0266a875aad0514253d77f3018af549f72a02aed84706"
+    },
+    {
+      "seq": 8,
+      "at": "2026-12-22T16:13:41",
+      "actor": "analyst1",
+      "action": "inventory.sync",
+      "target": "inventory",
+      "correlation_id": "1d4818d10c7745b3",
+      "detail": {
+        "created": 0,
+        "updated": 0
+      },
+      "hash": "e970bf2b398e5e75c816c906dfb6928f5b41e064d8893c935b0432d57d332632"
+    },
+    {
+      "seq": 7,
+      "at": "2026-12-22T16:13:41",
+      "actor": "admin1",
+      "action": "lab.fault",
+      "target": "user_to_db_allow",
+      "correlation_id": "a7ed35a263254e10",
+      "detail": {},
+      "hash": "8b83f596ffbda40032c5fbe8523a08a2c49ce9631749acf6ab7e36d751162f42"
+    },
+    {
+      "seq": 6,
+      "at": "2026-12-22T16:13:40",
+      "actor": "analyst1",
+      "action": "assessment.run",
+      "target": "RUN-30563b1a0f",
+      "correlation_id": "ce16919b6da048ad",
+      "detail": {
+        "evaluations": 298
+      },
+      "hash": "885571c83909b21e3b60dcb880c44d58070d15ab50f924249e52e0f6cb67fefa"
+    },
+    {
+      "seq": 5,
+      "at": "2026-12-22T16:13:40",
+      "actor": "analyst1",
+      "action": "inventory.sync",
+      "target": "inventory",
+      "correlation_id": "ce16919b6da048ad",
+      "detail": {
+        "created": 0,
+        "updated": 0
+      },
+      "hash": "6f2bd51561cc99e5008d3c871672bd76025163fa7f8ff908874b542c578d7079"
+    },
+    {
+      "seq": 4,
+      "at": "2026-12-22T16:13:40",
+      "actor": "analyst1",
+      "action": "auth.login",
+      "target": "auth",
+      "correlation_id": "3179490e094b4c1b",
+      "detail": {},
+      "hash": "7e1acb4eb46587937c7487cb0434a5e8e28760a726f1f67883a5d0f40c95fae9"
+    },
+    {
+      "seq": 3,
+      "at": "2026-12-22T16:13:40",
+      "actor": "admin1",
+      "action": "lab.seed",
+      "target": "environment",
+      "correlation_id": "d28099ca51934870",
+      "detail": {
+        "reset": true,
+        "seed": "2026.12.1"
+      },
+      "hash": "801055f81420109f508dc70ef900ede12a4420088b4659d717f961539150d85d"
+    },
+    {
+      "seq": 2,
+      "at": "2026-12-22T16:13:40",
+      "actor": "admin1",
+      "action": "inventory.sync",
+      "target": "inventory",
+      "correlation_id": "d28099ca51934870",
+      "detail": {
+        "created": 22,
+        "updated": 0
+      },
+      "hash": "542826378ae20fb86e5c1b8be4ddd3bb6f5653d292aebcfd5c0b3156d8d854fa"
+    },
+    {
+      "seq": 1,
+      "at": "2026-12-22T16:13:40",
+      "actor": "admin1",
+      "action": "auth.login",
+      "target": "auth",
+      "correlation_id": "4dab4ac1c5074f73",
+      "detail": {},
+      "hash": "757b873065441818971d83afc6c1cff636033f05281cc73abaa25650fa46a686"
+    }
+  ]
+}

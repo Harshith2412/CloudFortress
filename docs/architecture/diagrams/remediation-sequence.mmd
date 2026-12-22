@@ -1,0 +1,25 @@
+sequenceDiagram
+  autonumber
+  actor OP as Operator
+  actor AP as Approver
+  participant API
+  participant ORC as Orchestrator
+  participant PE as Policy engine
+  participant ENV as Provider (sim / lab)
+  participant EV as Evidence + audit
+  OP->>API: POST /plans (workflow, target, params)
+  API->>ORC: prerequisites + dry-run → plan v1, plan_hash
+  AP->>API: POST /plans/{id}/approvals (version, hash)
+  API->>ORC: author≠approver, unexpired, hash matches
+  OP->>API: POST /plans/{id}/execute (Idempotency-Key)
+  ORC->>ORC: lock target, revalidate hash vs current state
+  ORC->>ENV: snapshot, apply (≤3 attempts on transient errors)
+  ORC->>PE: independent re-check of verify_controls
+  alt postcondition passes
+    ORC->>EV: evidence (hash) + change-log + audit
+  else fails and reversible
+    ORC->>ENV: rollback to snapshot, re-check equals before
+    ORC->>EV: RollbackRecord(rolled_back)
+  else irreversible or rollback fails
+    ORC->>EV: needs_attention + incident, dependent actions halted
+  end

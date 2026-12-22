@@ -1,0 +1,3 @@
+deploy_enabled = false
+admin_cidr     = "198.51.100.10/32"
+budget_email   = ""

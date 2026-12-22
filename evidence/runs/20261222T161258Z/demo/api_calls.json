@@ -1,0 +1,142 @@
+[
+  {
+    "actor": "admin1",
+    "call": "POST /api/v1/lab/seed",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "GET /api/v1/assets",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/assessments",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "POST /api/v1/lab/faults",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/assessments",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "GET /api/v1/findings",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/findings/F-8be35615257c/triage",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/findings/F-9a2ae4e916c7/triage",
+    "status": 200
+  },
+  {
+    "actor": "operator1",
+    "call": "POST /api/v1/plans",
+    "status": 200
+  },
+  {
+    "actor": "operator1",
+    "call": "POST /api/v1/plans/PLN-76aad55ec095/approvals",
+    "status": 403
+  },
+  {
+    "actor": "approver1",
+    "call": "POST /api/v1/plans/PLN-76aad55ec095/approvals",
+    "status": 200
+  },
+  {
+    "actor": "operator1",
+    "call": "POST /api/v1/plans/PLN-76aad55ec095/execute",
+    "status": 201
+  },
+  {
+    "actor": "auditor1",
+    "call": "GET /api/v1/jobs/JOB-62b1fcaaf075",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/assessments",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "GET /api/v1/findings",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "GET /api/v1/evidence/EV-59d09ba4b5c442d7/verify",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "POST /api/v1/lab/faults",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "POST /api/v1/lab/hooks",
+    "status": 200
+  },
+  {
+    "actor": "operator1",
+    "call": "POST /api/v1/plans",
+    "status": 200
+  },
+  {
+    "actor": "approver1",
+    "call": "POST /api/v1/plans/PLN-12a79840f638/approvals",
+    "status": 200
+  },
+  {
+    "actor": "operator1",
+    "call": "POST /api/v1/plans/PLN-12a79840f638/execute",
+    "status": 201
+  },
+  {
+    "actor": "admin1",
+    "call": "GET /api/v1/jobs/JOB-18aedafcf20c",
+    "status": 200
+  },
+  {
+    "actor": "analyst1",
+    "call": "POST /api/v1/assessments",
+    "status": 200
+  },
+  {
+    "actor": "admin1",
+    "call": "GET /api/v1/evaluations",
+    "status": 200
+  },
+  {
+    "actor": "auditor1",
+    "call": "GET /api/v1/reports/summary",
+    "status": 200
+  },
+  {
+    "actor": "auditor1",
+    "call": "GET /api/v1/reports/summary",
+    "status": 200
+  },
+  {
+    "actor": "auditor1",
+    "call": "GET /api/v1/audit/verify",
+    "status": 200
+  },
+  {
+    "actor": "auditor1",
+    "call": "GET /api/v1/audit",
+    "status": 200
+  }
+]

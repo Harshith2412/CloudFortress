@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudFortress Control Plane</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>CloudFortress</strong>
+  <span id="badge" class="badge" role="status" aria-live="polite">not signed in</span>
+  <span id="who"></span>
+  <button id="logout" hidden>Sign out</button>
+</header>
+<nav id="nav" aria-label="Sections" hidden></nav>
+<main id="main" tabindex="-1">
+  <form id="login" class="card" aria-labelledby="lh">
+    <h1 id="lh">Sign in</h1>
+    <p class="note">Simulation profile uses locally bootstrapped operator accounts (see <code>make bootstrap</code> output). Tokens are kept in memory only.</p>
+    <label>Username <input id="u" autocomplete="username" required maxlength="64"></label>
+    <label>Password <input id="p" type="password" autocomplete="current-password" required maxlength="256"></label>
+    <button type="submit">Sign in</button>
+    <p id="lerr" class="err" role="alert"></p>
+  </form>
+  <section id="view" hidden></section>
+</main>
+</body>
+</html>

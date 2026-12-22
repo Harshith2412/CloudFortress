@@ -1,0 +1,5 @@
+{"count": 2, "results": [
+ {"id": 101, "name": "fin-db-01", "role": {"slug": "database"}, "tenant": {"name": "Finance"}, "status": {"value": "active"},
+  "site": {"slug": "db"}, "platform": {"name": "Rocky Linux 9"}, "custom_fields": {"owner": "u.omar", "criticality": 5}},
+ {"id": 202, "name": "ops-plc-sim-01", "role": {"slug": "server"}, "tenant": {"name": "Operations"}, "status": {"value": "active"},
+  "site": {"slug": "app"}, "platform": {"name": "Debian 12"}, "custom_fields": {"owner": "u.tariq", "criticality": 3}}]}

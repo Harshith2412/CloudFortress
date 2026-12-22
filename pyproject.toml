@@ -1,0 +1,37 @@
+[project]
+name = "cloudfortress"
+version = "0.1.0"
+description = "Security control and assurance platform for a simulated enterprise (local-first)"
+requires-python = ">=3.11"
+license = {text = "Apache-2.0"}
+dependencies = [
+  "fastapi==0.168.4", "uvicorn==0.58.0", "sqlalchemy==2.0.36", "pydantic==2.10.3", "pydantic-settings==2.6.1",
+  "alembic==1.14.0", "httpx==0.29.0", "defusedxml==0.7.1", "PyJWT[crypto]==2.15.1", "pyyaml==6.0.2", "cryptography>=43",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]==3.2.3"]
+dev = ["pytest==9.2.0", "pytest-cov==7.1.0", "ruff==0.8.4", "bandit", "pip-audit"]
+
+[tool.ruff]
+line-length = 190  # dense literal data tables (seed, catalog fixtures); readability reviewed manually
+target-version = "py311"
+extend-exclude = ["backend/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "S", "UP"]
+ignore = ["S101", "S311", "B008", "E731", "S105", "S106", "S603", "S607", "UP017", "B023", "S608"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["S", "B017"]
+"lab/scenarios/*" = ["S", "B"]
+"scripts/*" = ["S"]
+"scripts/make_report.py" = ["S", "E501"]  # requirements data table and report row templates
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.coverage.run]
+source = ["backend/app"]
+omit = ["backend/app/main.py"]

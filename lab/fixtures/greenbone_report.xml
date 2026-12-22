@@ -1,0 +1,4 @@
+<report id="synthetic-fixture"><results>
+<result><host>10.30.0.17</host><port>5432/tcp</port><nvt oid="1.3.6.1.4.1.25623.1.0.900001"><name>openssl below minimum supported version (fixture)</name></nvt><threat>High</threat><severity>7.5</severity></result>
+<result><host>10.30.0.17</host><port>general/tcp</port><nvt oid="1.3.6.1.4.1.25623.1.0.900003"><name>Informational banner (fixture)</name></nvt><threat>Log</threat><severity>0.0</severity></result>
+</results></report>

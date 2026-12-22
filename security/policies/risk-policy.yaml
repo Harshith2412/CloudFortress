@@ -1,0 +1,19 @@
+policy_version: RISK-1.0
+thresholds:
+  P1: 9.0
+  P2: 7.0
+  P3: 4.0
+  P4: 0.0
+sla_days:
+  P1: 7
+  P2: 30
+  P3: 90
+  P4: 180
+exceptions:
+  max_days: 90
+  requires:
+  - exact subject
+  - owner
+  - justification
+  - approver != requester
+triage_window_days: 1

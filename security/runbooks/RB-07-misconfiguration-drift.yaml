@@ -1,0 +1,21 @@
+id: RB-07-misconfiguration-drift
+title: Misconfiguration drift / failed change
+trigger_events:
+- config_drift
+default_severity: medium
+trigger: OPS-05/NET-08/END-08 failure or failed remediation job
+triage_checks: Compare running config hash to approved baseline; identify change author
+containment_workflows:
+- restore-app-config
+- restore-firewall-policy
+- restore-file-permissions
+approval: Approver role required for any workflow not marked pre_approved; incident
+  owner records decision
+evidence_retention: Job evidence, assessment runs and audit events retained 1 year
+  in lab policy; secrets never stored
+recovery_validation: Independent policy re-evaluation of the related controls must
+  pass before closure
+escalation: Unresolved after SLA or failed rollback -> security lead; needs_attention
+  jobs block dependent actions
+lessons_learned: Record root cause, control gap and catalog/test change in the incident
+  timeline before closing

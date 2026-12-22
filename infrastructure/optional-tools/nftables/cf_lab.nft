@@ -1,0 +1,13 @@
+# Generated from security zone policy by backend/app/integrations/nft.py. Apply ONLY inside an isolated lab VM.
+# Validate: nft -c -f cf_lab.nft   (not run: nft unavailable in build environment)
+table inet cf_lab {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+    ip saddr 10.10.0.0/16 ip daddr 10.20.0.0/16 tcp dport 443 accept comment "R1"
+    ip saddr 10.20.0.0/16 ip daddr 10.30.0.0/16 tcp dport 5432 accept comment "R2"
+    ip saddr 10.50.0.0/16 tcp dport 22 accept comment "R3"
+    ip saddr 10.50.0.0/16 tcp dport 9100 accept comment "R4"
+    ip saddr 10.40.0.0/24 ip daddr 10.20.0.0/16 tcp dport 443 accept comment "R5"
+  }
+}

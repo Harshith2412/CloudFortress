@@ -1,0 +1,1729 @@
+{
+ "seed_version": "2026.12.1",
+ "clock": "2026-12-01T09:00:00+00:00",
+ "tick": 0,
+ "departments": [
+  "Engineering",
+  "IT-Security",
+  "Finance",
+  "HR",
+  "Operations"
+ ],
+ "assets": [
+  {
+   "ip": "10.10.0.11",
+   "hostname": "eng-ws-01.lab.internal",
+   "id": "AST-001",
+   "external_id": "nwf:eng-ws-01",
+   "name": "eng-ws-01",
+   "asset_type": "workstation",
+   "department": "Engineering",
+   "owner": "u.ada",
+   "criticality": 2,
+   "zone": "user",
+   "os": "Ubuntu 24.04",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22
+   ],
+   "approved_listeners": [
+    22
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.10.0.12",
+   "hostname": "eng-ws-02.lab.internal",
+   "id": "AST-002",
+   "external_id": "nwf:eng-ws-02",
+   "name": "eng-ws-02",
+   "asset_type": "workstation",
+   "department": "Engineering",
+   "owner": "u.lin",
+   "criticality": 2,
+   "zone": "user",
+   "os": "Ubuntu 24.04",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22
+   ],
+   "approved_listeners": [
+    22
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.13",
+   "hostname": "eng-build-01.lab.internal",
+   "id": "AST-003",
+   "external_id": "nwf:eng-build-01",
+   "name": "eng-build-01",
+   "asset_type": "server",
+   "department": "Engineering",
+   "owner": "u.ada",
+   "criticality": 4,
+   "zone": "app",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22,
+    8080
+   ],
+   "approved_listeners": [
+    22,
+    8080
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {
+    "/etc/build/signing.conf": "0600"
+   },
+   "approved_file_perms": {
+    "/etc/build/signing.conf": "0600"
+   },
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.14",
+   "hostname": "eng-git-01.lab.internal",
+   "id": "AST-004",
+   "external_id": "nwf:eng-git-01",
+   "name": "eng-git-01",
+   "asset_type": "server",
+   "department": "Engineering",
+   "owner": "u.lin",
+   "criticality": 5,
+   "zone": "app",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22,
+    443
+   ],
+   "approved_listeners": [
+    22,
+    443
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.10.0.15",
+   "hostname": "fin-ws-01.lab.internal",
+   "id": "AST-005",
+   "external_id": "nwf:fin-ws-01",
+   "name": "fin-ws-01",
+   "asset_type": "workstation",
+   "department": "Finance",
+   "owner": "u.omar",
+   "criticality": 2,
+   "zone": "user",
+   "os": "Windows 11 23H2",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [],
+   "approved_listeners": [],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.16",
+   "hostname": "fin-ledger-api.lab.internal",
+   "id": "AST-006",
+   "external_id": "nwf:fin-ledger-api",
+   "name": "fin-ledger-api",
+   "asset_type": "api",
+   "department": "Finance",
+   "owner": "u.omar",
+   "criticality": 5,
+   "zone": "app",
+   "os": null,
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [
+    443
+   ],
+   "approved_listeners": [
+    443
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.30.0.17",
+   "hostname": "fin-db-01.lab.internal",
+   "id": "AST-007",
+   "external_id": "nwf:fin-db-01",
+   "name": "fin-db-01",
+   "asset_type": "database",
+   "department": "Finance",
+   "owner": "u.omar",
+   "criticality": 5,
+   "zone": "db",
+   "os": "Rocky Linux 9",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    5432
+   ],
+   "approved_listeners": [
+    5432
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {
+    "/var/lib/pgsql/data/pg_hba.conf": "0600"
+   },
+   "approved_file_perms": {
+    "/var/lib/pgsql/data/pg_hba.conf": "0600"
+   },
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.10.0.18",
+   "hostname": "hr-ws-01.lab.internal",
+   "id": "AST-008",
+   "external_id": "nwf:hr-ws-01",
+   "name": "hr-ws-01",
+   "asset_type": "workstation",
+   "department": "HR",
+   "owner": "u.mira",
+   "criticality": 2,
+   "zone": "user",
+   "os": "Windows 11 23H2",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [],
+   "approved_listeners": [],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.19",
+   "hostname": "hr-portal.lab.internal",
+   "id": "AST-009",
+   "external_id": "nwf:hr-portal",
+   "name": "hr-portal",
+   "asset_type": "api",
+   "department": "HR",
+   "owner": "u.mira",
+   "criticality": 4,
+   "zone": "app",
+   "os": null,
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [
+    443
+   ],
+   "approved_listeners": [
+    443
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.30.0.20",
+   "hostname": "hr-db-01.lab.internal",
+   "id": "AST-010",
+   "external_id": "nwf:hr-db-01",
+   "name": "hr-db-01",
+   "asset_type": "database",
+   "department": "HR",
+   "owner": "u.mira",
+   "criticality": 5,
+   "zone": "db",
+   "os": "Rocky Linux 9",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    5432
+   ],
+   "approved_listeners": [
+    5432
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.10.0.21",
+   "hostname": "ops-ws-01.lab.internal",
+   "id": "AST-011",
+   "external_id": "nwf:ops-ws-01",
+   "name": "ops-ws-01",
+   "asset_type": "workstation",
+   "department": "Operations",
+   "owner": "u.tariq",
+   "criticality": 2,
+   "zone": "user",
+   "os": "Ubuntu 24.04",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [],
+   "approved_listeners": [],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.22",
+   "hostname": "ops-scada-gw.lab.internal",
+   "id": "AST-012",
+   "external_id": "nwf:ops-scada-gw",
+   "name": "ops-scada-gw",
+   "asset_type": "server",
+   "department": "Operations",
+   "owner": "u.tariq",
+   "criticality": 4,
+   "zone": "app",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22,
+    502
+   ],
+   "approved_listeners": [
+    22,
+    502
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.23",
+   "hostname": "sec-siem-01.lab.internal",
+   "id": "AST-013",
+   "external_id": "nwf:sec-siem-01",
+   "name": "sec-siem-01",
+   "asset_type": "server",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 5,
+   "zone": "mgmt",
+   "os": "Ubuntu 24.04",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22,
+    1514,
+    55000
+   ],
+   "approved_listeners": [
+    22,
+    1514,
+    55000
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.24",
+   "hostname": "sec-bastion-01.lab.internal",
+   "id": "AST-014",
+   "external_id": "nwf:sec-bastion-01",
+   "name": "sec-bastion-01",
+   "asset_type": "server",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 5,
+   "zone": "mgmt",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22
+   ],
+   "approved_listeners": [
+    22
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.25",
+   "hostname": "net-fw-01.lab.internal",
+   "id": "AST-015",
+   "external_id": "nwf:net-fw-01",
+   "name": "net-fw-01",
+   "asset_type": "network_device",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 5,
+   "zone": "mgmt",
+   "os": "OPNsense 25.1",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [
+    443
+   ],
+   "approved_listeners": [
+    443
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.70.0.26",
+   "hostname": "net-vpn-gw.lab.internal",
+   "id": "AST-016",
+   "external_id": "nwf:net-vpn-gw",
+   "name": "net-vpn-gw",
+   "asset_type": "vpn_gateway",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 4,
+   "zone": "dmz",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [
+    51820
+   ],
+   "approved_listeners": [
+    51820
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.27",
+   "hostname": "net-ids-01.lab.internal",
+   "id": "AST-017",
+   "external_id": "nwf:net-ids-01",
+   "name": "net-ids-01",
+   "asset_type": "sensor",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 3,
+   "zone": "mgmt",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [],
+   "approved_listeners": [],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.28",
+   "hostname": "idp-01.lab.internal",
+   "id": "AST-018",
+   "external_id": "nwf:idp-01",
+   "name": "idp-01",
+   "asset_type": "server",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 5,
+   "zone": "mgmt",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    8443
+   ],
+   "approved_listeners": [
+    8443
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.60.0.29",
+   "hostname": "assess-scanner-01.lab.internal",
+   "id": "AST-019",
+   "external_id": "nwf:assess-scanner-01",
+   "name": "assess-scanner-01",
+   "asset_type": "server",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 3,
+   "zone": "assess",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [],
+   "approved_listeners": [],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.30",
+   "hostname": "backup-01.lab.internal",
+   "id": "AST-020",
+   "external_id": "nwf:backup-01",
+   "name": "backup-01",
+   "asset_type": "server",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 4,
+   "zone": "mgmt",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22
+   ],
+   "approved_listeners": [
+    22
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.20.0.31",
+   "hostname": "ops-legacy-nas.lab.internal",
+   "id": "AST-021",
+   "external_id": "nwf:ops-legacy-nas",
+   "name": "ops-legacy-nas",
+   "asset_type": "server",
+   "department": "Operations",
+   "owner": null,
+   "criticality": 3,
+   "zone": "app",
+   "os": "Debian 12",
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "SIMULATED",
+   "agent": {
+    "installed": true,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {
+    "openssl": "3.0.15",
+    "auditd": "3.1.2"
+   },
+   "package_updates_tracked": true,
+   "listeners": [
+    22,
+    445
+   ],
+   "approved_listeners": [
+    22,
+    445
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  },
+  {
+   "ip": "10.50.0.32",
+   "hostname": "cf-control-plane.lab.internal",
+   "id": "AST-022",
+   "external_id": "nwf:cf-control-plane",
+   "name": "cf-control-plane",
+   "asset_type": "service",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "criticality": 5,
+   "zone": "mgmt",
+   "os": null,
+   "environment": "prod",
+   "lifecycle": "active",
+   "runtime_class": "LIVE_LOCAL",
+   "agent": {
+    "installed": false,
+    "heartbeat_age_s": 60,
+    "version": "4.9.2"
+   },
+   "packages": {},
+   "package_updates_tracked": true,
+   "listeners": [
+    8000
+   ],
+   "approved_listeners": [
+    8000
+   ],
+   "local_admins": [
+    "it-admin-01"
+   ],
+   "approved_local_admins": [
+    "it-admin-01"
+   ],
+   "auditing_enabled": true,
+   "file_perms": {},
+   "approved_file_perms": {},
+   "remote_admin": {
+    "ssh_password_auth": false,
+    "root_login": false,
+    "source_zone": "mgmt"
+   },
+   "quarantined": false,
+   "mgmt_path_open": true,
+   "config_version": "v3",
+   "approved_config_version": "v3",
+   "last_assessed_days": 3,
+   "os_supported": true
+  }
+ ],
+ "identities": [
+  {
+   "id": "IDN-001",
+   "username": "u.ada",
+   "kind": "human",
+   "department": "Engineering",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-engineering"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-002",
+   "username": "u.lin",
+   "kind": "human",
+   "department": "Engineering",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-engineering"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-003",
+   "username": "u.omar",
+   "kind": "human",
+   "department": "Finance",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-finance"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-004",
+   "username": "u.mira",
+   "kind": "human",
+   "department": "HR",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-hr"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-005",
+   "username": "u.tariq",
+   "kind": "human",
+   "department": "Operations",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-operations"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-006",
+   "username": "u.sam",
+   "kind": "human",
+   "department": "IT-Security",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-it-security"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-007",
+   "username": "u.jo",
+   "kind": "human",
+   "department": "Finance",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-finance"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-008",
+   "username": "u.kei",
+   "kind": "human",
+   "department": "HR",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-hr"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-009",
+   "username": "it-admin-01",
+   "kind": "admin",
+   "department": "IT-Security",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-it-security",
+    "domain-admins"
+   ],
+   "mfa": true,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-010",
+   "username": "u.grace",
+   "kind": "human",
+   "department": "Engineering",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-engineering"
+   ],
+   "mfa": true,
+   "last_login_days": 40,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-011",
+   "username": "svc-backup",
+   "kind": "service",
+   "department": "IT-Security",
+   "owner": "u.sam",
+   "status": "active",
+   "groups": [
+    "svc"
+   ],
+   "mfa": false,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": [
+    "backup:write"
+   ]
+  },
+  {
+   "id": "IDN-012",
+   "username": "svc-ledger",
+   "kind": "service",
+   "department": "Finance",
+   "owner": "u.omar",
+   "status": "active",
+   "groups": [
+    "svc"
+   ],
+   "mfa": false,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": [
+    "db:fin-db-01:rw"
+   ]
+  },
+  {
+   "id": "IDN-013",
+   "username": "svc-ci",
+   "kind": "service",
+   "department": "Engineering",
+   "owner": "u.ada",
+   "status": "active",
+   "groups": [
+    "svc"
+   ],
+   "mfa": false,
+   "last_login_days": 2,
+   "sessions": 1,
+   "approved": true,
+   "scopes": [
+    "repo:read",
+    "artifact:write"
+   ]
+  },
+  {
+   "id": "IDN-014",
+   "username": "u.temp-contractor",
+   "kind": "human",
+   "department": "Operations",
+   "owner": null,
+   "status": "active",
+   "groups": [
+    "dept-operations"
+   ],
+   "mfa": true,
+   "last_login_days": 1,
+   "sessions": 1,
+   "approved": true,
+   "scopes": []
+  },
+  {
+   "id": "IDN-015",
+   "username": "u.former",
+   "kind": "human",
+   "department": "HR",
+   "owner": null,
+   "status": "disabled",
+   "groups": [
+    "dept-hr"
+   ],
+   "mfa": true,
+   "last_login_days": 90,
+   "sessions": 0,
+   "approved": true,
+   "scopes": []
+  }
+ ],
+ "baseline_groups": {
+  "Engineering": [
+   "dept-engineering"
+  ],
+  "Finance": [
+   "dept-finance"
+  ],
+  "HR": [
+   "dept-hr"
+  ],
+  "Operations": [
+   "dept-operations"
+  ],
+  "IT-Security": [
+   "dept-it-security"
+  ]
+ },
+ "approved_admins": [
+  "it-admin-01"
+ ],
+ "service_scope_allow": {
+  "svc-backup": [
+   "backup:write"
+  ],
+  "svc-ledger": [
+   "db:fin-db-01:rw"
+  ],
+  "svc-ci": [
+   "repo:read",
+   "artifact:write"
+  ]
+ },
+ "grants": [
+  {
+   "id": "GRT-001",
+   "identity": "it-admin-01",
+   "resource": "net-fw-01",
+   "privileged": true,
+   "approval_ref": "CHG-1001",
+   "expires_in_days": 30
+  },
+  {
+   "id": "GRT-002",
+   "identity": "u.ada",
+   "resource": "eng-build-01",
+   "privileged": true,
+   "approval_ref": "CHG-1002",
+   "expires_in_days": 5
+  }
+ ],
+ "network": {
+  "zones": [
+   "user",
+   "app",
+   "db",
+   "mgmt",
+   "assess",
+   "dmz",
+   "vpn"
+  ],
+  "rules": [
+   {
+    "id": "R1",
+    "src": "user",
+    "dst": "app",
+    "port": 443,
+    "action": "allow"
+   },
+   {
+    "id": "R2",
+    "src": "app",
+    "dst": "db",
+    "port": 5432,
+    "action": "allow"
+   },
+   {
+    "id": "R3",
+    "src": "mgmt",
+    "dst": "*",
+    "port": 22,
+    "action": "allow"
+   },
+   {
+    "id": "R4",
+    "src": "mgmt",
+    "dst": "*",
+    "port": 9100,
+    "action": "allow"
+   },
+   {
+    "id": "R5",
+    "src": "vpn",
+    "dst": "app",
+    "port": 443,
+    "action": "allow"
+   },
+   {
+    "id": "R6",
+    "src": "app",
+    "dst": "egress-proxy",
+    "port": 3128,
+    "action": "allow"
+   },
+   {
+    "id": "R99",
+    "src": "*",
+    "dst": "*",
+    "port": "*",
+    "action": "deny"
+   }
+  ],
+  "baseline_rules": [
+   {
+    "id": "R1",
+    "src": "user",
+    "dst": "app",
+    "port": 443,
+    "action": "allow"
+   },
+   {
+    "id": "R2",
+    "src": "app",
+    "dst": "db",
+    "port": 5432,
+    "action": "allow"
+   },
+   {
+    "id": "R3",
+    "src": "mgmt",
+    "dst": "*",
+    "port": 22,
+    "action": "allow"
+   },
+   {
+    "id": "R4",
+    "src": "mgmt",
+    "dst": "*",
+    "port": 9100,
+    "action": "allow"
+   },
+   {
+    "id": "R5",
+    "src": "vpn",
+    "dst": "app",
+    "port": 443,
+    "action": "allow"
+   },
+   {
+    "id": "R6",
+    "src": "app",
+    "dst": "egress-proxy",
+    "port": 3128,
+    "action": "allow"
+   },
+   {
+    "id": "R99",
+    "src": "*",
+    "dst": "*",
+    "port": "*",
+    "action": "deny"
+   }
+  ],
+  "sensor_last_report_s": 30,
+  "outbound_blocked": true,
+  "api_clients_allowed": {
+   "fin-ledger-api": [
+    "hr-portal"
+   ],
+   "hr-portal": []
+  },
+  "api_clients_observed": {
+   "fin-ledger-api": [
+    "hr-portal"
+   ],
+   "hr-portal": []
+  }
+ },
+ "vpn_peers": [
+  {
+   "id": "PEER-ada",
+   "identity": "u.ada",
+   "allowed_ips": [
+    "10.40.0.0/24"
+   ],
+   "policy_scope": [
+    "10.40.0.0/24"
+   ],
+   "expires_in_days": 60,
+   "revoked": false,
+   "has_access": true
+  },
+  {
+   "id": "PEER-omar",
+   "identity": "u.omar",
+   "allowed_ips": [
+    "10.40.0.0/24"
+   ],
+   "policy_scope": [
+    "10.40.0.0/24"
+   ],
+   "expires_in_days": 20,
+   "revoked": false,
+   "has_access": true
+  },
+  {
+   "id": "PEER-old",
+   "identity": "u.former",
+   "allowed_ips": [
+    "10.40.0.0/24"
+   ],
+   "policy_scope": [
+    "10.40.0.0/24"
+   ],
+   "expires_in_days": -3,
+   "revoked": true,
+   "has_access": false
+  }
+ ],
+ "secrets": [
+  {
+   "ref": "kv/ledger/db-password",
+   "owner": "u.omar",
+   "readers": [
+    "svc-ledger"
+   ],
+   "allowed_readers": [
+    "svc-ledger"
+   ],
+   "rotation_due_days": 45,
+   "version": 3,
+   "consumers": [
+    "fin-ledger-api"
+   ]
+  },
+  {
+   "ref": "kv/ci/registry-token",
+   "owner": "u.ada",
+   "readers": [
+    "svc-ci"
+   ],
+   "allowed_readers": [
+    "svc-ci"
+   ],
+   "rotation_due_days": 60,
+   "version": 1,
+   "consumers": [
+    "eng-build-01"
+   ]
+  }
+ ],
+ "certs": [
+  {
+   "name": "hr-portal.lab.internal",
+   "asset": "AST-009",
+   "days_remaining": 120,
+   "revoked": false,
+   "chain_valid": true,
+   "obsolete": false,
+   "registry_flagged": false
+  },
+  {
+   "name": "fin-ledger-api.lab.internal",
+   "asset": "AST-006",
+   "days_remaining": 200,
+   "revoked": false,
+   "chain_valid": true,
+   "obsolete": false,
+   "registry_flagged": false
+  },
+  {
+   "name": "legacy-vpn.lab.internal",
+   "asset": "AST-016",
+   "days_remaining": 0,
+   "revoked": true,
+   "chain_valid": false,
+   "obsolete": true,
+   "registry_flagged": true
+  }
+ ],
+ "backups": [
+  {
+   "id": "BKP-fin-db-01",
+   "asset": "AST-007",
+   "age_hours": 10,
+   "restore_verified": true
+  },
+  {
+   "id": "BKP-hr-db-01",
+   "asset": "AST-010",
+   "age_hours": 12,
+   "restore_verified": true
+  }
+ ],
+ "app": {
+  "auth_required": true,
+  "cross_dept_denied": true,
+  "admin_route_role": "admin",
+  "input_validation": true,
+  "events_forwarded": true,
+  "dependency_findings_tracked": true
+ },
+ "dlp": {
+  "canary_locations": [],
+  "authorized_locations": [
+   "/srv/hr/secure"
+  ],
+  "scanner_available": true
+ },
+ "datasets": {
+  "fin-ledger-sample": {
+   "records": 500,
+   "sha256": null,
+   "present": true
+  }
+ },
+ "change_log": [
+  {
+   "id": "CHG-1001",
+   "approval_id": "APR-hist-1",
+   "status": "succeeded",
+   "verified": true
+  },
+  {
+   "id": "CHG-1003",
+   "approval_id": "APR-hist-2",
+   "status": "failed",
+   "verified": true,
+   "rollback_outcome": "rolled_back"
+  }
+ ],
+ "config_baseline_versioned": true,
+ "admin_changes_audited": true,
+ "evidence_max_age_days": 7,
+ "sources_available": {
+  "wazuh": true,
+  "suricata": true,
+  "greenbone": true,
+  "openscap": true
+ }
+}

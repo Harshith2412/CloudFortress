@@ -1,0 +1,6 @@
+hardening_sshd_settings:
+  PasswordAuthentication: "no"
+  PermitRootLogin: "no"
+hardening_files:
+  - {path: /etc/build/signing.conf, mode: "0600", owner: root, group: root}
+hardening_packages: [auditd]

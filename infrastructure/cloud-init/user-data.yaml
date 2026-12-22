@@ -1,0 +1,14 @@
+#cloud-config
+# Single-host CloudFortress (local-core) bootstrap for a hosted Linux VM. NOT RUN. No secrets in this file:
+# secrets are fetched at boot from the provider secret store (see docs/deployment/cloud-migration.md).
+package_update: true
+packages: [docker.io, docker-compose-v2, auditd, unattended-upgrades]
+users:
+  - {name: cfops, groups: [docker], shell: /bin/bash, sudo: "ALL=(ALL) NOPASSWD:/usr/bin/systemctl", ssh_authorized_keys: []}
+write_files:
+  - path: /etc/ssh/sshd_config.d/50-cloudfortress.conf
+    content: "PasswordAuthentication no\nPermitRootLogin no\n"
+runcmd:
+  - [systemctl, enable, --now, auditd]
+  - [systemctl, reload, ssh]
+  - [bash, -c, "git clone --depth 1 ${CF_REPO_URL} /opt/cloudfortress || true"]

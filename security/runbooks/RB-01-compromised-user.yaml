@@ -1,0 +1,20 @@
+id: RB-01-compromised-user
+title: Compromised user account
+trigger_events:
+- login_anomaly
+default_severity: high
+trigger: Impossible-travel or anomalous login for a human identity
+triage_checks: Confirm source IPs vs VPN peer list; check MFA events; check new grants
+  in last 24h
+containment_workflows:
+- revoke-identity-sessions
+approval: Approver role required for any workflow not marked pre_approved; incident
+  owner records decision
+evidence_retention: Job evidence, assessment runs and audit events retained 1 year
+  in lab policy; secrets never stored
+recovery_validation: Independent policy re-evaluation of the related controls must
+  pass before closure
+escalation: Unresolved after SLA or failed rollback -> security lead; needs_attention
+  jobs block dependent actions
+lessons_learned: Record root cause, control gap and catalog/test change in the incident
+  timeline before closing

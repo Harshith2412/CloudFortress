@@ -1,0 +1,28 @@
+# Workflow 12 (restore-file-permissions) executor for the LOCAL lab runtime directory only.
+# Usage: ansible-playbook playbooks/lab-file-permissions.yml -e lab_root=/abs/path/to/lab/runtime [--check --diff]
+- name: Restore approved permissions on designated lab files
+  hosts: lab_local
+  gather_facts: false
+  vars:
+    designated: [{path: "etc/build/signing.conf", mode: "0600"}]
+  tasks:
+    - name: Refuse to operate outside a lab runtime directory
+      ansible.builtin.assert:
+        that: ["lab_root is defined", "'/lab' in lab_root or 'runtime' in lab_root", "lab_root != '/'"]
+        fail_msg: "lab_root must be an explicit lab runtime directory"
+    - name: Stat designated file
+      ansible.builtin.stat: {path: "{{ lab_root }}/{{ item.path }}"}
+      loop: "{{ designated }}"
+      register: before
+    - name: Restore approved mode
+      ansible.builtin.file: {path: "{{ lab_root }}/{{ item.path }}", mode: "{{ item.mode }}"}
+      loop: "{{ designated }}"
+    - name: Postcondition — mode equals approved mode
+      ansible.builtin.stat: {path: "{{ lab_root }}/{{ item.path }}"}
+      loop: "{{ designated }}"
+      register: after
+      check_mode: false
+    - name: Assert postcondition (skipped in check mode)
+      ansible.builtin.assert: {that: ["item.stat.mode == '0600'"]}
+      loop: "{{ after.results }}"
+      when: not ansible_check_mode

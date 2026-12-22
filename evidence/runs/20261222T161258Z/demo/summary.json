@@ -1,0 +1,52 @@
+{
+  "source_class": "SIMULATED",
+  "coverage_before": {
+    "counts": {
+      "pass": 276,
+      "fail": 3,
+      "unknown": 0,
+      "not_applicable": 22,
+      "exception": 0
+    },
+    "evaluations": 301,
+    "denominator": 279,
+    "formula": "pass / (pass + fail + unknown + exception)",
+    "pass_ratio": 0.9892,
+    "controls_evaluated": 60
+  },
+  "coverage_after": {
+    "counts": {
+      "pass": 277,
+      "fail": 1,
+      "unknown": 0,
+      "not_applicable": 21,
+      "exception": 0
+    },
+    "evaluations": 299,
+    "denominator": 278,
+    "formula": "pass / (pass + fail + unknown + exception)",
+    "pass_ratio": 0.9964,
+    "controls_evaluated": 60
+  },
+  "open_findings_before": 3,
+  "open_findings_after": 1,
+  "demo_job": {
+    "id": "JOB-62b1fcaaf075",
+    "status": "succeeded"
+  },
+  "failure_job": {
+    "id": "JOB-18aedafcf20c",
+    "status": "rolled_back",
+    "rollback": [
+      {
+        "strategy": "restore_before_state",
+        "outcome": "rolled_back",
+        "detail": {
+          "restored": "asset snapshot"
+        },
+        "at": "2026-12-01T09:00:00"
+      }
+    ]
+  },
+  "ok": true
+}

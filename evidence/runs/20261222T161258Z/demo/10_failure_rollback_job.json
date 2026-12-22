@@ -1,0 +1,98 @@
+{
+  "id": "JOB-18aedafcf20c",
+  "plan_id": "PLN-12a79840f638",
+  "idempotency_key": "e246f334677945ec80a284855e302428",
+  "status": "rolled_back",
+  "attempts": 1,
+  "lock_key": "target:hr-portal",
+  "requested_by": "operator1",
+  "created_at": "2026-12-01T09:00:00",
+  "finished_at": "2026-12-01T09:00:00",
+  "result": {
+    "approval": "APR-a2edddc403d0",
+    "plan_version": 1,
+    "verification": "injected postcondition failure",
+    "rollback": "rolled_back"
+  },
+  "workflow": "restore-app-config",
+  "target": "hr-portal",
+  "steps": [
+    {
+      "seq": 1,
+      "name": "revalidate",
+      "status": "ok",
+      "detail": {
+        "plan_hash": "3605bd03b9db390153f9f10c028befcca9743a5d70c25fbfe8371d897d799641"
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 2,
+      "name": "snapshot",
+      "status": "ok",
+      "detail": {
+        "keys": [
+          "agent",
+          "approved_config_version",
+          "approved_file_perms",
+          "approved_listeners",
+          "approved_local_admins",
+          "asset_type",
+          "auditing_enabled",
+          "config_version",
+          "criticality",
+          "department"
+        ]
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 3,
+      "name": "apply",
+      "status": "ok",
+      "detail": {
+        "attempt": 1,
+        "applied": [
+          "config_version"
+        ]
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 4,
+      "name": "verify",
+      "status": "failed",
+      "detail": {
+        "detail": "injected postcondition failure"
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 5,
+      "name": "rollback",
+      "status": "ok",
+      "detail": {
+        "outcome": "rolled_back",
+        "recheck_equals_before": true
+      },
+      "at": "2026-12-01T09:00:00"
+    },
+    {
+      "seq": 6,
+      "name": "finish",
+      "status": "rolled_back",
+      "detail": {},
+      "at": "2026-12-01T09:00:00"
+    }
+  ],
+  "rollbacks": [
+    {
+      "strategy": "restore_before_state",
+      "outcome": "rolled_back",
+      "detail": {
+        "restored": "asset snapshot"
+      },
+      "at": "2026-12-01T09:00:00"
+    }
+  ]
+}

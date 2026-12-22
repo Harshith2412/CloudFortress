@@ -1,0 +1,219 @@
+build_environment:
+  os: Linux x86_64 (Ubuntu 24.04 container)
+  cpus: 1
+  memory_gib: 3.9
+  container_runtime: none
+tools:
+- tool: Keycloak
+  capability: identity
+  status: CONTRACT_TESTED
+  version: null
+  license_expected: Apache-2.0
+  license_verified: false
+  adapter: backend/app/auth/core.py:OIDCVerifier
+  evidence: 'tests: test_auth.py::test_oidc_*'
+  limitation: RS256/JWKS verification tested with locally generated keys; no Keycloak server was run (no container runtime). Realm export provided at infrastructure/compose/keycloak/realm-cloudfortress.json
+    (NOT_RUN; JSON validated by parser only).
+- tool: FreeIPA
+  capability: identity
+  status: DEFERRED
+  version: null
+  limitation: No adapter; requires a Linux VM.
+- tool: Samba AD
+  capability: identity
+  status: DEFERRED
+  version: null
+  limitation: No adapter; Windows/AD lab not available.
+- tool: JumpServer
+  capability: privileged access
+  status: DEFERRED
+  version: null
+  limitation: Privileged access modelled via grants with approval+expiry (IAM-05).
+- tool: OPNsense
+  capability: network
+  status: SIMULATED
+  version: null
+  limitation: Zone policy enforced in simulator; no appliance adapter.
+- tool: nftables
+  capability: network
+  status: CONTRACT_TESTED
+  version: null
+  adapter: backend/app/integrations/nft.py; rendered file infrastructure/optional-tools/nftables/cf_lab.nft
+  limitation: Ruleset rendered from zone policy and structurally tested; `nft -c` not available; never applied to host.
+- tool: WireGuard
+  capability: vpn
+  status: SIMULATED
+  version: null
+  limitation: Peers, scope, expiry and revocation simulated.
+- tool: Headscale
+  capability: vpn
+  status: DEFERRED
+  version: null
+- tool: Wazuh
+  capability: endpoint
+  status: SIMULATED
+  version: null
+  limitation: Agent heartbeat/inventory simulated; no manager API adapter run.
+- tool: osquery
+  capability: endpoint
+  status: SIMULATED
+  version: null
+- tool: Suricata
+  capability: network monitoring
+  status: SIMULATED
+  version: null
+  limitation: Sensor freshness + IDS events via synthetic event ingestion.
+- tool: Zeek
+  capability: network monitoring
+  status: DEFERRED
+  version: null
+- tool: Wireshark/tshark
+  capability: network monitoring
+  status: DEFERRED
+  version: null
+  limitation: tshark not installed; no captures generated.
+- tool: NetBox
+  capability: asset management (authoritative)
+  status: CONTRACT_TESTED
+  version: null
+  adapter: services.Platform.import_inventory(netbox-json)
+  evidence: lab/fixtures/netbox_devices.json
+- tool: GLPI
+  capability: asset management (secondary)
+  status: CONTRACT_TESTED
+  version: null
+  adapter: import_inventory(glpi-csv), reconciled to NetBox IDs
+  evidence: lab/fixtures/glpi_assets.csv
+- tool: Greenbone/OpenVAS
+  capability: vulnerability assessment
+  status: CONTRACT_TESTED
+  version: null
+  adapter: backend/app/findings/normalize.py:parse_greenbone
+  limitation: Parser tested on fixture subset of GMP report XML; simulator emits same format. No scanner run.
+- tool: Nuclei
+  capability: vulnerability assessment
+  status: CONTRACT_TESTED
+  version: null
+  adapter: normalize.py:parse_nuclei
+  evidence: lab/fixtures/nuclei.jsonl
+- tool: OpenSCAP
+  capability: hardening
+  status: DEFERRED
+  version: null
+  limitation: Host hardening controls evaluated from simulated observations.
+- tool: Lynis
+  capability: hardening
+  status: DEFERRED
+  version: null
+- tool: Ansible
+  capability: configuration
+  status: LIVE_LOCAL
+  version: ansible [core 2.17.7]
+  adapter: infrastructure/ansible/
+  limitation: lab-file-permissions.yml executed for real against a temporary lab directory (check+diff, apply, idempotent re-check, unsafe-root guard). hardening.yml
+    syntax-checked only; never run against hosts.
+  evidence: evidence/runs/<run>/ansible/*.log
+- tool: OpenBao
+  capability: secrets
+  status: ALTERNATIVE
+  version: null
+  adapter: "local_lab.LocalSecretStore (Fernet-encrypted versioned KV) \u2014 LIVE_LOCAL"
+  limitation: OpenBao not run; migration note in docs/integrations.md.
+- tool: step-ca
+  capability: certificates
+  status: ALTERNATIVE
+  version: null
+  adapter: "local_lab.LocalPKI (python cryptography) \u2014 LIVE_LOCAL"
+- tool: OpenSSL
+  capability: certificates
+  status: LIVE_LOCAL
+  version: see evidence run metadata
+  evidence: test_lab_backends.py::test_openssl_verifies_issued_cert
+- tool: OpenDLP
+  capability: data protection
+  status: ALTERNATIVE
+  version: null
+  adapter: backend/app/integrations/dlp.py (LIVE_LOCAL canary scan)
+  limitation: OpenDLP is unmaintained; replaced by bounded canary scanner.
+- tool: YARA
+  capability: data protection
+  status: DEFERRED
+  version: null
+  limitation: yara not installed; regex canary rules used instead.
+- tool: Metasploit Framework
+  capability: authorized assessment
+  status: DEFERRED
+  version: null
+  limitation: Intentionally not integrated; exploitation disabled by design.
+- tool: sqlmap
+  capability: authorized assessment
+  status: DEFERRED
+  version: null
+  limitation: Intentionally not integrated; APP-04 validated via benign input probes.
+- tool: CISO Assistant Community
+  capability: compliance
+  status: NOT_RUN
+  version: null
+  adapter: scripts/export_compliance.py (JSON/CSV)
+  limitation: Export produced; import into CISO Assistant not verified.
+- tool: DefectDojo
+  capability: vulnerability tracking
+  status: DEFERRED
+  version: null
+  limitation: Native finding lifecycle implemented in control plane.
+- tool: Restic
+  capability: backup
+  status: ALTERNATIVE
+  version: null
+  adapter: "local_lab.LocalBackup (encrypted tar + manifest) \u2014 LIVE_LOCAL"
+- tool: BorgBackup
+  capability: backup
+  status: DEFERRED
+  version: null
+- tool: Prometheus
+  capability: metrics
+  status: NOT_RUN
+  version: null
+  adapter: /api/v1/metrics exposition (LIVE_LOCAL); scrape config infrastructure/compose/prometheus.yml
+- tool: Grafana
+  capability: metrics
+  status: NOT_RUN
+  version: null
+  adapter: infrastructure/compose/grafana/cloudfortress-dashboard.json
+- tool: OpenTofu
+  capability: cloud-ready IaC
+  status: BLOCKED
+  version: OpenTofu v1.8.8 (release checksum verified)
+  adapter: infrastructure/opentofu/aws
+  evidence: evidence/runs/<run>/iac/
+  limitation: tofu fmt -check passed; init/validate/plan BLOCKED because registry.opentofu.org is not reachable from the build host. deploy_enabled defaults to false.
+    Never applied.
+- tool: Docker/Compose
+  capability: local-core/local-extended deployment
+  status: NOT_RUN
+  version: null
+  adapter: compose.yaml, infrastructure/Dockerfile
+  limitation: No container runtime in build environment; YAML parsed only. Image digests not resolved.
+- tool: PostgreSQL
+  capability: control-plane database
+  status: NOT_RUN
+  version: null
+  limitation: All verification used SQLite. PostgreSQL path (psycopg driver, Alembic migration) is untested.
+languages:
+- language: Python
+  used_for: control plane, CLI, simulator, tests, scripts
+  status: LIVE_LOCAL
+- language: Bash
+  used_for: bootstrap/ops scripts (scripts/*.sh)
+  status: LIVE_LOCAL
+- language: JavaScript
+  used_for: dependency-free browser UI (frontend/dist)
+  status: LIVE_LOCAL
+- language: Go
+  used_for: none
+  status: NOT_USED
+  reason: no toolchain available; no component justified it
+- language: PowerShell
+  used_for: none
+  status: NOT_USED
+  reason: no Windows lab available

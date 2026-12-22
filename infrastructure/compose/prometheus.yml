@@ -1,0 +1,6 @@
+global: {scrape_interval: 30s}
+scrape_configs:
+  - job_name: cloudfortress
+    metrics_path: /api/v1/metrics
+    authorization: {type: Bearer, credentials_file: /run/secrets/cf_metrics_token}
+    static_configs: [{targets: ["cf-api:8000"]}]

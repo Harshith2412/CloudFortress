@@ -1,0 +1,26 @@
+# CI definition. NOT EXECUTED in the build environment (no GitHub runner). Pin action SHAs before enabling.
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - uses: actions/setup-node@v4
+        with: {node-version: "20"}
+      - run: pip install -r requirements.lock bandit pip-audit
+      - run: ruff check .
+      - run: node --check frontend/dist/app.js
+      - run: python scripts/secret_scan.py
+      - run: bandit -q -r backend/app cli -ll
+      - run: pip-audit -r requirements.lock --progress-spinner off
+      - run: python -m pytest -q --junitxml=junit.xml --cov --cov-report=xml
+      - run: python lab/scenarios/run_scenarios.py --out evidence/scenarios
+      - run: python scripts/demo.py --out evidence/demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: test-results, path: "junit.xml\ncoverage.xml\nevidence/scenarios\nevidence/demo"}

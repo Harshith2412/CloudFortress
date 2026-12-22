@@ -1,0 +1,7 @@
+{
+ "uvicorn_rss_kib": 102176,
+ "uvicorn_peak_rss_kib": 105744,
+ "after": "seed + 30 assessments",
+ "runtime_disk_bytes": 3889474,
+ "source_class": "LIVE_LOCAL"
+}

@@ -1,0 +1,12 @@
+{
+  "operator_attempt_status": 403,
+  "approval": {
+    "id": "APR-55d28b01f572",
+    "plan_id": "PLN-76aad55ec095",
+    "plan_version": 1,
+    "plan_hash": "f71197010005c3dc6870c821b5dc4624b5b1f745ee620407008947a7db011783",
+    "approver": "approver1",
+    "decision": "approve",
+    "decided_at": "2026-12-01T09:00:00"
+  }
+}

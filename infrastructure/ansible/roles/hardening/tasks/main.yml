@@ -1,0 +1,15 @@
+- name: Required security packages present (END-03)
+  ansible.builtin.package: {name: "{{ hardening_packages }}", state: present}
+- name: auditd enabled (END-07)
+  ansible.builtin.service: {name: auditd, enabled: true, state: started}
+- name: sshd policy (END-05)
+  ansible.builtin.lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: "^#?{{ item.key }}\\s"
+    line: "{{ item.key }} {{ item.value }}"
+    validate: "/usr/sbin/sshd -t -f %s"
+  loop: "{{ hardening_sshd_settings | dict2items }}"
+  notify: reload sshd
+- name: Sensitive file permissions (END-08)
+  ansible.builtin.file: {path: "{{ item.path }}", mode: "{{ item.mode }}", owner: "{{ item.owner }}", group: "{{ item.group }}"}
+  loop: "{{ hardening_files }}"

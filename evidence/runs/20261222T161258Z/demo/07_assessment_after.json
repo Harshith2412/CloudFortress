@@ -1,0 +1,25 @@
+{
+  "run_id": "RUN-5b3d44dea5",
+  "coverage": {
+    "counts": {
+      "pass": 277,
+      "fail": 1,
+      "unknown": 0,
+      "not_applicable": 21,
+      "exception": 0
+    },
+    "evaluations": 299,
+    "denominator": 278,
+    "formula": "pass / (pass + fail + unknown + exception)",
+    "pass_ratio": 0.9964,
+    "controls_evaluated": 60
+  },
+  "evidence": "EV-8a6651b861ea4772",
+  "findings": {
+    "opened": 0,
+    "reopened": 0,
+    "closed": 2
+  },
+  "source_class": "SIMULATED",
+  "catalog_sha256": "a0154a8a80f000d38e743f28a32e952f12eeb9b692ea0fc0585aa9c3ff15a88c"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "F-8be35615257c",
+    "fingerprint": "8be35615257c30990c5f918aeb16bd53",
+    "schema_version": "FND-1",
+    "asset_id": null,
+    "subject": "environment",
+    "department": "IT-Security",
+    "source": "policy",
+    "source_class": "SIMULATED",
+    "rule_id": "control:NET-01",
+    "title": "NET-01 failed: user zone can reach database zone on 5432",
+    "severity": "critical",
+    "cvss": null,
+    "epss": null,
+    "kev": null,
+    "enrichment_source": null,
+    "status": "open",
+    "owner": "u.sam",
+    "sla_due": "2026-12-08T09:00:00",
+    "first_seen": "2026-12-01T09:00:00",
+    "last_seen": "2026-12-01T09:00:00",
+    "occurrences": 1,
+    "history": [
+      {
+        "at": "2026-12-01T09:00:00",
+        "status": "open",
+        "run": "RUN-8c2beea3aa"
+      },
+      {
+        "at": "2026-12-01T09:00:00+00:00",
+        "triaged_by": "analyst1",
+        "owner": "u.sam",
+        "note": "network policy owner"
+      }
+    ]
+  },
+  {
+    "id": "F-9a2ae4e916c7",
+    "fingerprint": "9a2ae4e916c7d2c5fc8a4cf4fd2c5802",
+    "schema_version": "FND-1",
+    "asset_id": null,
+    "subject": "environment",
+    "department": "IT-Security",
+    "source": "policy",
+    "source_class": "SIMULATED",
+    "rule_id": "control:NET-08",
+    "title": "NET-08 failed: rule set drifted from baseline",
+    "severity": "high",
+    "cvss": null,
+    "epss": null,
+    "kev": null,
+    "enrichment_source": null,
+    "status": "open",
+    "owner": "u.sam",
+    "sla_due": "2026-12-31T09:00:00",
+    "first_seen": "2026-12-01T09:00:00",
+    "last_seen": "2026-12-01T09:00:00",
+    "occurrences": 1,
+    "history": [
+      {
+        "at": "2026-12-01T09:00:00",
+        "status": "open",
+        "run": "RUN-8c2beea3aa"
+      },
+      {
+        "at": "2026-12-01T09:00:00+00:00",
+        "triaged_by": "analyst1",
+        "owner": "u.sam",
+        "note": "network policy owner"
+      }
+    ]
+  }
+]

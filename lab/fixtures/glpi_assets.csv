@@ -1,0 +1,5 @@
+id,name,type,entity,user,criticality,zone,os,state,netbox_ref
+9001,ops-plc-sim-01,server,Operations,u.tariq,3,app,Debian 12,active,netbox:202
+9002,hr-kiosk-01,workstation,HR,,2,user,Windows 11 23H2,active,
+9002,hr-kiosk-01,workstation,HR,,2,user,Windows 11 23H2,active,
+9003,bad-row,server,Marketing,u.x,9,app,,active,

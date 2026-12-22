@@ -1,0 +1,19 @@
+id: RB-03-unauthorized-vpn-peer
+title: Unauthorized or expired VPN peer
+trigger_events:
+- vpn_peer_unauthorized
+default_severity: high
+trigger: NET-06/NET-07 failure
+triage_checks: Confirm peer owner and expiry; check handshake recency
+containment_workflows:
+- remove-expired-vpn-peer
+approval: Approver role required for any workflow not marked pre_approved; incident
+  owner records decision
+evidence_retention: Job evidence, assessment runs and audit events retained 1 year
+  in lab policy; secrets never stored
+recovery_validation: Independent policy re-evaluation of the related controls must
+  pass before closure
+escalation: Unresolved after SLA or failed rollback -> security lead; needs_attention
+  jobs block dependent actions
+lessons_learned: Record root cause, control gap and catalog/test change in the incident
+  timeline before closing

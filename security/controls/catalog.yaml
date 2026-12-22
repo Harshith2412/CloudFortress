@@ -1,0 +1,1066 @@
+catalog_version: 2026.12.1
+controls:
+- id: IAM-01
+  version: '1.0'
+  title: Active user has an approved identity and owner
+  target: identity
+  applies_to: []
+  severity: high
+  required_evidence: directory identity record
+  expected: approved=true; service identities have an owner
+  remediation_workflow: disable-identity
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-01
+    nist_800_53_r5:
+    - AC-2
+  tests:
+    subject: u.temp-contractor
+    fault: identity_unapproved
+- id: IAM-02
+  version: '1.0'
+  title: Disabled users cannot obtain new sessions
+  target: identity
+  applies_to: []
+  severity: high
+  required_evidence: IdP session list
+  expected: disabled identities hold 0 sessions
+  remediation_workflow: revoke-identity-sessions
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-2(3)
+  tests:
+    subject: u.former
+    fault: disabled_user_session
+- id: IAM-03
+  version: '1.0'
+  title: Privileged accounts have required MFA policy
+  target: identity
+  applies_to: []
+  severity: critical
+  required_evidence: IdP authenticator policy
+  expected: admin identities have mfa=true
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-03
+    nist_800_53_r5:
+    - IA-2(1)
+  tests:
+    subject: it-admin-01
+    fault: admin_mfa_off
+- id: IAM-04
+  version: '1.0'
+  title: Group membership matches department baseline
+  target: identity
+  applies_to: []
+  severity: medium
+  required_evidence: group membership export
+  expected: groups match department baseline
+  remediation_workflow: remove-privileged-membership
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-2
+    - AC-6
+  tests:
+    subject: u.jo
+    fault: group_drift
+- id: IAM-05
+  version: '1.0'
+  title: Privileged access grant has valid approval and expiry
+  target: grant
+  applies_to: []
+  severity: high
+  required_evidence: grant register
+  expected: approval_ref set and 0 < expiry <= 90 days
+  remediation_workflow: revoke-identity-sessions
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-2(2)
+    - AC-6(5)
+  tests:
+    subject: GRT-002
+    fault: grant_expired
+- id: IAM-06
+  version: '1.0'
+  title: Dormant accounts are identified
+  target: identity
+  applies_to: []
+  severity: medium
+  required_evidence: last-login telemetry
+  expected: human identities logged in within 30 days
+  remediation_workflow: disable-identity
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-01
+    nist_800_53_r5:
+    - AC-2(3)
+  tests:
+    subject: u.lin
+    fault: make_dormant
+- id: IAM-07
+  version: '1.0'
+  title: Service account has owner and scoped access
+  target: identity
+  applies_to: []
+  severity: high
+  required_evidence: service identity register
+  expected: owner set; scopes subset of allowed scopes
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-6
+    - IA-9
+  tests:
+    subject: svc-ci
+    fault: service_scope_creep
+- id: IAM-08
+  version: '1.0'
+  title: No unauthorized administrator membership
+  target: group
+  applies_to: []
+  severity: critical
+  required_evidence: domain-admins membership
+  expected: members subset of approved administrators
+  remediation_workflow: remove-privileged-membership
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-6(7)
+  tests:
+    subject: group:domain-admins
+    fault: unauthorized_admin
+- id: IAM-09
+  version: '1.0'
+  title: Offboarding revokes applicable sessions and grants
+  target: identity
+  applies_to: []
+  severity: high
+  required_evidence: IdP sessions, grants, VPN peers
+  expected: disabled identities hold no sessions, grants or active peers
+  remediation_workflow: revoke-identity-sessions
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-01
+    nist_800_53_r5:
+    - PS-4
+  tests:
+    subject: u.former
+    fault: offboard_leftover_grant
+- id: IAM-10
+  version: '1.0'
+  title: Administrative changes are audited
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: audit configuration and chain verification
+  expected: admin auditing on and audit chain verifies
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-03
+    nist_800_53_r5:
+    - AU-2
+    - AU-9
+  tests:
+    subject: environment
+    fault: admin_audit_off
+- id: NET-01
+  version: '1.0'
+  title: User and database zones are separated
+  target: environment
+  applies_to: []
+  severity: critical
+  required_evidence: effective zone policy
+  expected: user->db:5432 denied
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - PR.IR-01
+    nist_800_53_r5:
+    - SC-7
+  tests:
+    subject: environment
+    fault: user_to_db_allow
+- id: NET-02
+  version: '1.0'
+  title: Management interfaces restricted to admin zone
+  target: environment
+  applies_to: []
+  severity: critical
+  required_evidence: effective zone policy
+  expected: user->mgmt:22/443 denied
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - PR.IR-01
+    nist_800_53_r5:
+    - SC-7
+    - AC-17
+  tests:
+    subject: environment
+    fault: user_to_mgmt_allow
+- id: NET-03
+  version: '1.0'
+  title: Unapproved inbound paths denied
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: effective zone policy
+  expected: internet->internal on admin/service ports denied
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - PR.IR-01
+    nist_800_53_r5:
+    - SC-7(5)
+  tests:
+    subject: environment
+    fault: inbound_allow
+- id: NET-04
+  version: '1.0'
+  title: Unauthorized outbound path detected or denied
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: effective zone policy
+  expected: app->internet denied (egress via proxy only)
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - PR.IR-01
+    nist_800_53_r5:
+    - SC-7(5)
+  tests:
+    subject: environment
+    fault: outbound_allow
+- id: NET-05
+  version: '1.0'
+  title: Internal API access restricted to approved clients
+  target: asset
+  applies_to:
+  - api
+  severity: high
+  required_evidence: API access logs
+  expected: observed clients subset of approved clients
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-4
+  tests:
+    subject: fin-ledger-api
+    fault: api_unapproved_client
+- id: NET-06
+  version: '1.0'
+  title: VPN peer scope matches policy
+  target: peer
+  applies_to: []
+  severity: high
+  required_evidence: WireGuard peer config
+  expected: allowed_ips subset of policy scope
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-17
+  tests:
+    subject: PEER-ada
+    fault: peer_scope_wide
+- id: NET-07
+  version: '1.0'
+  title: Expired/revoked VPN peer loses access
+  target: peer
+  applies_to: []
+  severity: high
+  required_evidence: WireGuard peer config and handshake
+  expected: expired or revoked peers have no access
+  remediation_workflow: remove-expired-vpn-peer
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-17
+    - AC-2(3)
+  tests:
+    subject: PEER-old
+    fault: peer_expired_active
+- id: NET-08
+  version: '1.0'
+  title: Firewall configuration drift identified
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: rule set hash vs baseline
+  expected: effective rules hash equals baseline
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-01
+    nist_800_53_r5:
+    - CM-3
+    - CM-6
+  tests:
+    subject: environment
+    fault: rule_drift
+- id: NET-09
+  version: '1.0'
+  title: Assessment zone isolated from management network
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: effective zone policy
+  expected: assess->mgmt denied
+  remediation_workflow: restore-firewall-policy
+  mappings:
+    nist_csf_2_0:
+    - PR.IR-01
+    nist_800_53_r5:
+    - SC-7
+  tests:
+    subject: environment
+    fault: assess_to_mgmt_allow
+- id: NET-10
+  version: '1.0'
+  title: Network sensor is reporting within freshness threshold
+  target: environment
+  applies_to: []
+  severity: medium
+  required_evidence: IDS sensor heartbeat
+  expected: last report <= 300s
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-01
+    nist_800_53_r5:
+    - SI-4
+  tests:
+    subject: environment
+    fault: sensor_stale
+- id: END-01
+  version: '1.0'
+  title: Supported asset OS/version inventoried
+  target: asset
+  applies_to: &id001
+  - workstation
+  - server
+  - database
+  severity: medium
+  required_evidence: inventory OS fields
+  expected: OS recorded and vendor-supported
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.AM-02
+    nist_800_53_r5:
+    - CM-8
+    - SA-22
+  tests:
+    subject: eng-ws-02
+    fault: os_unsupported
+- id: END-02
+  version: '1.0'
+  title: Endpoint monitoring agent heartbeat is current
+  target: asset
+  applies_to: *id001
+  severity: high
+  required_evidence: EDR/agent heartbeat
+  expected: heartbeat age <= 300s
+  remediation_workflow: restore-monitoring-agent
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-09
+    nist_800_53_r5:
+    - SI-4
+  tests:
+    subject: eng-ws-01
+    fault: agent_stopped
+- id: END-03
+  version: '1.0'
+  title: Required security package/version present
+  target: asset
+  applies_to: *id001
+  severity: medium
+  required_evidence: package inventory
+  expected: auditd installed
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.PS-01
+    nist_800_53_r5:
+    - CM-7
+  tests:
+    subject: hr-db-01
+    fault: auditd_missing
+- id: END-04
+  version: '1.0'
+  title: Unapproved listening service identified
+  target: asset
+  applies_to:
+  - workstation
+  - server
+  - database
+  - api
+  - service
+  severity: high
+  required_evidence: listening socket inventory
+  expected: listeners subset of approved listeners
+  remediation_workflow: close-unapproved-listener
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-09
+    nist_800_53_r5:
+    - CM-7
+  tests:
+    subject: eng-ws-01
+    fault: rogue_listener
+- id: END-05
+  version: '1.0'
+  title: Remote administrative access meets policy
+  target: asset
+  applies_to: *id001
+  severity: high
+  required_evidence: sshd effective config
+  expected: no password auth, no root login, admin from mgmt zone
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-17
+  tests:
+    subject: ops-scada-gw
+    fault: ssh_root_login
+- id: END-06
+  version: '1.0'
+  title: Privileged local group matches baseline
+  target: asset
+  applies_to: *id001
+  severity: high
+  required_evidence: local group export
+  expected: local admins equal approved list
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-6
+  tests:
+    subject: eng-build-01
+    fault: local_admin_drift
+- id: END-07
+  version: '1.0'
+  title: Required host auditing enabled
+  target: asset
+  applies_to: *id001
+  severity: medium
+  required_evidence: auditd status
+  expected: auditing enabled
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-09
+    nist_800_53_r5:
+    - AU-12
+  tests:
+    subject: hr-db-01
+    fault: auditing_off
+- id: END-08
+  version: '1.0'
+  title: Sensitive configuration file permissions match policy
+  target: asset
+  applies_to: *id001
+  severity: medium
+  required_evidence: file mode observations
+  expected: modes equal approved modes
+  remediation_workflow: restore-file-permissions
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-01
+    nist_800_53_r5:
+    - AC-3
+  tests:
+    subject: eng-build-01
+    fault: file_perm_drift
+- id: END-09
+  version: '1.0'
+  title: Critical package updates are tracked
+  target: asset
+  applies_to: *id001
+  severity: high
+  required_evidence: package inventory
+  expected: tracked and openssl >= 3.0.14
+  remediation_workflow: remediate-outdated-package
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-01
+    nist_800_53_r5:
+    - SI-2
+  tests:
+    subject: fin-db-01
+    fault: outdated_openssl
+- id: END-10
+  version: '1.0'
+  title: Quarantine state and allowed management path verified
+  target: asset
+  applies_to: *id001
+  severity: high
+  required_evidence: host isolation state
+  expected: management path open; quarantined hosts isolated
+  remediation_workflow: release-quarantine
+  mappings:
+    nist_csf_2_0:
+    - RS.MI-01
+    nist_800_53_r5:
+    - IR-4
+    - SC-7
+  tests:
+    subject: eng-ws-01
+    fault: quarantine_broken_mgmt
+- id: VUL-01
+  version: '1.0'
+  title: Asset has current assessment report
+  target: asset
+  applies_to:
+  - workstation
+  - server
+  - database
+  - api
+  severity: medium
+  required_evidence: scanner report metadata
+  expected: assessed within 14 days
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-01
+    nist_800_53_r5:
+    - RA-5
+  tests:
+    subject: hr-portal
+    fault: assessment_stale
+- id: VUL-02
+  version: '1.0'
+  title: High-risk finding has remediation owner
+  target: finding
+  applies_to: []
+  severity: high
+  required_evidence: finding record
+  expected: open P1/P2 findings have an owner once the 1-day triage window has elapsed (meta-findings excluded)
+  remediation_workflow: open-vuln-ticket
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-06
+    nist_800_53_r5:
+    - RA-5
+    - PM-4
+  tests:
+    subject: F-001
+    fault: finding_no_owner
+- id: VUL-03
+  version: '1.0'
+  title: Finding deduplicated across repeat reports
+  target: environment
+  applies_to: []
+  severity: medium
+  required_evidence: finding store
+  expected: no two open findings share asset+rule
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-01
+    nist_800_53_r5:
+    - RA-5
+  tests:
+    subject: environment
+    fault: finding_duplicate
+- id: VUL-04
+  version: '1.0'
+  title: Critical finding has documented SLA
+  target: finding
+  applies_to: []
+  severity: high
+  required_evidence: finding record
+  expected: critical findings have SLA due date
+  remediation_workflow: open-vuln-ticket
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-06
+    nist_800_53_r5:
+    - RA-5
+    - SI-2
+  tests:
+    subject: F-002
+    fault: critical_no_sla
+- id: VUL-05
+  version: '1.0'
+  title: Overdue open finding escalated
+  target: finding
+  applies_to: []
+  severity: high
+  required_evidence: finding record
+  expected: findings past SLA are escalated
+  remediation_workflow: reevaluate-exceptions
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-06
+    nist_800_53_r5:
+    - SI-2
+  tests:
+    subject: F-001
+    fault: finding_overdue
+- id: VUL-06
+  version: '1.0'
+  title: Finding closure requires independent reassessment
+  target: finding
+  applies_to: []
+  severity: high
+  required_evidence: closure record
+  expected: closed findings verified by reassessment
+  remediation_workflow: open-vuln-ticket
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-06
+    nist_800_53_r5:
+    - SI-2
+    - CA-7
+  tests:
+    subject: F-003
+    fault: closed_unverified
+- id: VUL-07
+  version: '1.0'
+  title: Risk exception is scoped and unexpired
+  target: exception
+  applies_to: []
+  severity: high
+  required_evidence: exception register
+  expected: exceptions have subject scope, owner and future expiry
+  remediation_workflow: reevaluate-exceptions
+  mappings:
+    nist_csf_2_0:
+    - GV.RM-04
+    nist_800_53_r5:
+    - CA-5
+    - PM-4
+  tests:
+    subject: EXC-001
+    fault: exception_expired
+- id: VUL-08
+  version: '1.0'
+  title: Exploitation/exposure attributes trace to evidence
+  target: finding
+  applies_to: []
+  severity: medium
+  required_evidence: finding enrichment provenance
+  expected: EPSS/KEV values carry a source reference
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-02
+    nist_800_53_r5:
+    - RA-3
+  tests:
+    subject: F-002
+    fault: epss_no_source
+- id: SEC-01
+  version: '1.0'
+  title: Secret reference has owner
+  target: secret
+  applies_to: []
+  severity: high
+  required_evidence: secret metadata
+  expected: owner set
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-01
+    nist_800_53_r5:
+    - IA-5
+  tests:
+    subject: kv/ledger/db-password
+    fault: secret_no_owner
+- id: SEC-02
+  version: '1.0'
+  title: Secret access follows least privilege
+  target: secret
+  applies_to: []
+  severity: high
+  required_evidence: secret ACL
+  expected: readers subset of allowed readers
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-6
+    - IA-5
+  tests:
+    subject: kv/ledger/db-password
+    fault: secret_extra_reader
+- id: SEC-03
+  version: '1.0'
+  title: Rotation due dates are tracked
+  target: secret
+  applies_to: []
+  severity: medium
+  required_evidence: secret metadata
+  expected: rotation due date in the future
+  remediation_workflow: rotate-service-secret
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-01
+    nist_800_53_r5:
+    - IA-5(1)
+  tests:
+    subject: kv/ci/registry-token
+    fault: secret_rotation_overdue
+- id: SEC-04
+  version: '1.0'
+  title: No raw secret leaked in generated evidence
+  target: environment
+  applies_to: []
+  severity: critical
+  required_evidence: evidence corpus scan
+  expected: no secret patterns or known secret values in evidence
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-01
+    nist_800_53_r5:
+    - SI-12
+  tests:
+    subject: environment
+    fault: evidence_secret_leak
+- id: SEC-05
+  version: '1.0'
+  title: Certificates have adequate remaining validity per policy
+  target: certificate
+  applies_to: []
+  severity: high
+  required_evidence: certificate inventory
+  expected: valid for >= 30 days
+  remediation_workflow: renew-certificate
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-02
+    nist_800_53_r5:
+    - SC-17
+  tests:
+    subject: hr-portal.lab.internal
+    fault: cert_expiring
+- id: SEC-06
+  version: '1.0'
+  title: TLS trust chain validated for applicable service
+  target: certificate
+  applies_to: []
+  severity: high
+  required_evidence: chain validation result
+  expected: chain validates to lab root
+  remediation_workflow: renew-certificate
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-02
+    nist_800_53_r5:
+    - SC-8
+    - SC-17
+  tests:
+    subject: fin-ledger-api.lab.internal
+    fault: cert_chain_broken
+- id: SEC-07
+  version: '1.0'
+  title: Certificate registry identifies revoked/obsolete credentials
+  target: certificate
+  applies_to: []
+  severity: medium
+  required_evidence: certificate registry
+  expected: revoked/obsolete certificates flagged
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-02
+    nist_800_53_r5:
+    - SC-17
+    - IA-5(2)
+  tests:
+    subject: hr-portal.lab.internal
+    fault: cert_revoked_unflagged
+- id: SEC-08
+  version: '1.0'
+  title: Synthetic sensitive-data canary detected when placed in unauthorized lab location
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: DLP scan result
+  expected: every canary in unauthorized location detected
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-01
+    nist_800_53_r5:
+    - SI-4
+    - AC-4
+  tests:
+    subject: environment
+    fault: canary_undetected
+- id: APP-01
+  version: '1.0'
+  title: Internal API requires valid authentication
+  target: application
+  applies_to: []
+  severity: critical
+  required_evidence: API auth probe
+  expected: unauthenticated requests rejected
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-03
+    nist_800_53_r5:
+    - IA-2
+    - AC-3
+  tests:
+    subject: app
+    fault: app_auth_off
+- id: APP-02
+  version: '1.0'
+  title: Cross-department resource access denied
+  target: application
+  applies_to: []
+  severity: high
+  required_evidence: authorization probe
+  expected: cross-department reads denied
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-3
+    - AC-4
+  tests:
+    subject: app
+    fault: app_cross_dept
+- id: APP-03
+  version: '1.0'
+  title: Administrative API route requires privileged role
+  target: application
+  applies_to: []
+  severity: critical
+  required_evidence: authorization probe
+  expected: admin routes require admin role
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.AA-05
+    nist_800_53_r5:
+    - AC-6(10)
+  tests:
+    subject: app
+    fault: app_admin_open
+- id: APP-04
+  version: '1.0'
+  title: Untrusted input rejected safely
+  target: application
+  applies_to: []
+  severity: high
+  required_evidence: input validation probe
+  expected: malformed input rejected with 4xx
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.PS-06
+    nist_800_53_r5:
+    - SI-10
+  tests:
+    subject: app
+    fault: app_input_unvalidated
+- id: APP-05
+  version: '1.0'
+  title: App security event forwarded to controller
+  target: application
+  applies_to: []
+  severity: medium
+  required_evidence: event pipeline check
+  expected: security events forwarded
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-09
+    nist_800_53_r5:
+    - AU-6
+    - SI-4
+  tests:
+    subject: app
+    fault: app_events_dropped
+- id: APP-06
+  version: '1.0'
+  title: Application dependency finding tracked
+  target: application
+  applies_to: []
+  severity: medium
+  required_evidence: SCA tracking
+  expected: dependency findings tracked
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.RA-01
+    nist_800_53_r5:
+    - SA-11
+    - RA-5
+  tests:
+    subject: app
+    fault: app_sca_untracked
+- id: OPS-01
+  version: '1.0'
+  title: Required backup exists within retention interval
+  target: backup
+  applies_to: []
+  severity: high
+  required_evidence: backup catalog
+  expected: backup age <= 24h
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-11
+    nist_800_53_r5:
+    - CP-9
+  tests:
+    subject: BKP-fin-db-01
+    fault: backup_stale
+- id: OPS-02
+  version: '1.0'
+  title: Backup restore validated in isolated destination
+  target: backup
+  applies_to: []
+  severity: high
+  required_evidence: restore test record
+  expected: restore verified
+  remediation_workflow: restore-dataset-from-backup
+  mappings:
+    nist_csf_2_0:
+    - PR.DS-11
+    - RC.RP-03
+    nist_800_53_r5:
+    - CP-9(1)
+    - CP-10
+  tests:
+    subject: BKP-hr-db-01
+    fault: restore_unverified
+- id: OPS-03
+  version: '1.0'
+  title: Control evidence is recent and hash-verified
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: evidence store
+  expected: evidence age within limit and hash matches
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.IM-02
+    nist_800_53_r5:
+    - AU-10
+    - SI-7
+  tests:
+    subject: environment
+    fault: evidence_hash_mismatch
+- id: OPS-04
+  version: '1.0'
+  title: Required configuration baseline is versioned
+  target: environment
+  applies_to: []
+  severity: medium
+  required_evidence: config repository metadata
+  expected: baseline under version control
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.PS-01
+    nist_800_53_r5:
+    - CM-2
+  tests:
+    subject: environment
+    fault: baseline_unversioned
+- id: OPS-05
+  version: '1.0'
+  title: Unauthorized configuration drift detected
+  target: asset
+  applies_to:
+  - workstation
+  - server
+  - database
+  - api
+  - service
+  severity: high
+  required_evidence: config version observations
+  expected: running config equals approved version
+  remediation_workflow: restore-app-config
+  mappings:
+    nist_csf_2_0:
+    - DE.CM-09
+    nist_800_53_r5:
+    - CM-3
+    - CM-6
+  tests:
+    subject: hr-portal
+    fault: config_drift
+- id: OPS-06
+  version: '1.0'
+  title: Change execution requires valid approval per policy
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: change log
+  expected: every executed change has approval
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - PR.PS-01
+    nist_800_53_r5:
+    - CM-3(2)
+  tests:
+    subject: environment
+    fault: change_unapproved
+- id: OPS-07
+  version: '1.0'
+  title: Post-remediation verification recorded
+  target: environment
+  applies_to: []
+  severity: medium
+  required_evidence: change log
+  expected: every executed change has verification
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - ID.IM-02
+    nist_800_53_r5:
+    - CM-4(2)
+  tests:
+    subject: environment
+    fault: change_unverified
+- id: OPS-08
+  version: '1.0'
+  title: Failed change has rollback outcome or escalation
+  target: environment
+  applies_to: []
+  severity: high
+  required_evidence: change log
+  expected: failed changes have rollback outcome or escalation
+  remediation_workflow: null
+  mappings:
+    nist_csf_2_0:
+    - RC.RP-01
+    nist_800_53_r5:
+    - CP-10
+    - CM-3
+  tests:
+    subject: environment
+    fault: failed_change_no_outcome

@@ -1,0 +1,20 @@
+id: RB-05-endpoint-visibility-loss
+title: Endpoint loss of visibility
+trigger_events:
+- agent_heartbeat_missing
+default_severity: high
+trigger: END-02 failure or heartbeat-missing event
+triage_checks: Check host reachability via management path; check agent service status
+containment_workflows:
+- restore-monitoring-agent
+- quarantine-endpoint
+approval: Approver role required for any workflow not marked pre_approved; incident
+  owner records decision
+evidence_retention: Job evidence, assessment runs and audit events retained 1 year
+  in lab policy; secrets never stored
+recovery_validation: Independent policy re-evaluation of the related controls must
+  pass before closure
+escalation: Unresolved after SLA or failed rollback -> security lead; needs_attention
+  jobs block dependent actions
+lessons_learned: Record root cause, control gap and catalog/test change in the incident
+  timeline before closing

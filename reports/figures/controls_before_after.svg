@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="270" font-family="sans-serif" font-size="12">
+<text x="10" y="20" font-size="14" font-weight="bold">Control evaluations before/after remediation (demo, SIMULATED)</text>
+<text x="10" y="48">exception</text>
+<rect x="150" y="36" width="0" height="14" fill="#1f4e8c"><title>before: 0</title></rect><text x="155" y="47">0 (before)</text>
+<rect x="150" y="54" width="0" height="14" fill="#c2771a"><title>after: 0</title></rect><text x="155" y="65">0 (after)</text>
+<text x="10" y="94">fail</text>
+<rect x="150" y="82" width="4" height="14" fill="#1f4e8c"><title>before: 3</title></rect><text x="159" y="93">3 (before)</text>
+<rect x="150" y="100" width="1" height="14" fill="#c2771a"><title>after: 1</title></rect><text x="156" y="111">1 (after)</text>
+<text x="10" y="140">not_applicable</text>
+<rect x="150" y="128" width="33" height="14" fill="#1f4e8c"><title>before: 22</title></rect><text x="188" y="139">22 (before)</text>
+<rect x="150" y="146" width="31" height="14" fill="#c2771a"><title>after: 21</title></rect><text x="186" y="157">21 (after)</text>
+<text x="10" y="186">pass</text>
+<rect x="150" y="174" width="418" height="14" fill="#1f4e8c"><title>before: 276</title></rect><text x="573" y="185">276 (before)</text>
+<rect x="150" y="192" width="420" height="14" fill="#c2771a"><title>after: 277</title></rect><text x="575" y="203">277 (after)</text>
+<text x="10" y="232">unknown</text>
+<rect x="150" y="220" width="0" height="14" fill="#1f4e8c"><title>before: 0</title></rect><text x="155" y="231">0 (before)</text>
+<rect x="150" y="238" width="0" height="14" fill="#c2771a"><title>after: 0</title></rect><text x="155" y="249">0 (after)</text>
+</svg>

@@ -1,0 +1,163 @@
+{
+  "total": 3,
+  "offset": 0,
+  "limit": 100,
+  "items": [
+    {
+      "id": "F-8be35615257c",
+      "fingerprint": "8be35615257c30990c5f918aeb16bd53",
+      "schema_version": "FND-1",
+      "asset_id": null,
+      "subject": "environment",
+      "department": "IT-Security",
+      "source": "policy",
+      "source_class": "SIMULATED",
+      "rule_id": "control:NET-01",
+      "title": "NET-01 failed: user zone can reach database zone on 5432",
+      "severity": "critical",
+      "cvss": null,
+      "epss": null,
+      "kev": null,
+      "enrichment_source": null,
+      "status": "open",
+      "owner": null,
+      "sla_due": "2026-12-08T09:00:00",
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00",
+      "occurrences": 1,
+      "history": [
+        {
+          "at": "2026-12-01T09:00:00",
+          "status": "open",
+          "run": "RUN-8c2beea3aa"
+        }
+      ],
+      "risk": {
+        "score": 9.5,
+        "priority": "P1",
+        "components": {
+          "base": 9.5,
+          "base_source": "severity_proxy",
+          "criticality_factor": 1.0,
+          "exposure_factor": 1.0,
+          "exploit_bonus": 0.0,
+          "exploit_basis": "unknown",
+          "raw": 9.5,
+          "unknown_inputs": [
+            "cvss",
+            "epss",
+            "kev"
+          ],
+          "confidence": "partial"
+        },
+        "policy_version": "RISK-1.0"
+      },
+      "score": 9.5,
+      "criticality": 0
+    },
+    {
+      "id": "F-9a2ae4e916c7",
+      "fingerprint": "9a2ae4e916c7d2c5fc8a4cf4fd2c5802",
+      "schema_version": "FND-1",
+      "asset_id": null,
+      "subject": "environment",
+      "department": "IT-Security",
+      "source": "policy",
+      "source_class": "SIMULATED",
+      "rule_id": "control:NET-08",
+      "title": "NET-08 failed: rule set drifted from baseline",
+      "severity": "high",
+      "cvss": null,
+      "epss": null,
+      "kev": null,
+      "enrichment_source": null,
+      "status": "open",
+      "owner": null,
+      "sla_due": "2026-12-31T09:00:00",
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00",
+      "occurrences": 1,
+      "history": [
+        {
+          "at": "2026-12-01T09:00:00",
+          "status": "open",
+          "run": "RUN-8c2beea3aa"
+        }
+      ],
+      "risk": {
+        "score": 7.5,
+        "priority": "P2",
+        "components": {
+          "base": 7.5,
+          "base_source": "severity_proxy",
+          "criticality_factor": 1.0,
+          "exposure_factor": 1.0,
+          "exploit_bonus": 0.0,
+          "exploit_basis": "unknown",
+          "raw": 7.5,
+          "unknown_inputs": [
+            "cvss",
+            "epss",
+            "kev"
+          ],
+          "confidence": "partial"
+        },
+        "policy_version": "RISK-1.0"
+      },
+      "score": 7.5,
+      "criticality": 0
+    },
+    {
+      "id": "F-e14afacbdfa0",
+      "fingerprint": "e14afacbdfa0e8a91976b5766c9e5213",
+      "schema_version": "FND-1",
+      "asset_id": null,
+      "subject": "u.grace",
+      "department": "Engineering",
+      "source": "policy",
+      "source_class": "SIMULATED",
+      "rule_id": "control:IAM-06",
+      "title": "IAM-06 failed: dormant: last login 40d ago (>30)",
+      "severity": "medium",
+      "cvss": null,
+      "epss": null,
+      "kev": null,
+      "enrichment_source": null,
+      "status": "open",
+      "owner": null,
+      "sla_due": "2027-03-01T09:00:00",
+      "first_seen": "2026-12-01T09:00:00",
+      "last_seen": "2026-12-01T09:00:00",
+      "occurrences": 2,
+      "history": [
+        {
+          "at": "2026-12-01T09:00:00",
+          "status": "open",
+          "run": "RUN-30563b1a0f"
+        }
+      ],
+      "risk": {
+        "score": 4.5,
+        "priority": "P3",
+        "components": {
+          "base": 5.0,
+          "base_source": "severity_proxy",
+          "criticality_factor": 0.9,
+          "exposure_factor": 1.0,
+          "exploit_bonus": 0.0,
+          "exploit_basis": "unknown",
+          "raw": 4.5,
+          "unknown_inputs": [
+            "cvss",
+            "epss",
+            "kev"
+          ],
+          "confidence": "partial"
+        },
+        "policy_version": "RISK-1.0"
+      },
+      "score": 4.5,
+      "criticality": 0
+    }
+  ]
+}

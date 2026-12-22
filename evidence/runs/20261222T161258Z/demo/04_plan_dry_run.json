@@ -1,0 +1,48 @@
+{
+  "id": "PLN-76aad55ec095",
+  "workflow": "restore-firewall-policy",
+  "target": "environment",
+  "department": "IT-Security",
+  "params": {},
+  "plan_version": 1,
+  "plan_hash": "f71197010005c3dc6870c821b5dc4624b5b1f745ee620407008947a7db011783",
+  "dry_run": {
+    "changes": [
+      {
+        "field": "rules.remove",
+        "items": [
+          "DRIFT5432userdb"
+        ]
+      },
+      {
+        "field": "rules.add",
+        "items": []
+      }
+    ],
+    "name": "restore-firewall-policy",
+    "title": "Restore approved zone/firewall policy",
+    "target_kind": "environment",
+    "risk_tier": "high",
+    "pre_approved": false,
+    "reversible": true,
+    "rollback_strategy": "restore_before_state",
+    "timeout_s": 60,
+    "verify_controls": [
+      "NET-01",
+      "NET-02",
+      "NET-03",
+      "NET-04",
+      "NET-08",
+      "NET-09"
+    ],
+    "safety_scope": "isolated lab ruleset (simulated OPNsense/nftables); host firewall never touched",
+    "impact": ""
+  },
+  "risk_tier": "high",
+  "created_by": "operator1",
+  "created_at": "2026-12-01T09:00:00",
+  "expires_at": "2026-12-01T10:00:00",
+  "status": "pending_approval",
+  "finding_id": null,
+  "incident_id": null
+}

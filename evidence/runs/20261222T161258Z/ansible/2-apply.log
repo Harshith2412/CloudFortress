@@ -1,0 +1,100 @@
+
+PLAY [Restore approved permissions on designated lab files] ********************
+
+TASK [Refuse to operate outside a lab runtime directory] ***********************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [Stat designated file] ****************************************************
+ok: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+[WARNING]: Platform linux on host localhost is using the discovered Python
+interpreter at /usr/bin/python3.12, but future installation of another Python
+interpreter could change the meaning of that path. See
+https://docs.ansible.com/ansible-
+core/2.17/reference_appendices/interpreter_discovery.html for more information.
+
+TASK [Restore approved mode] ***************************************************
+changed: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+
+TASK [Postcondition — mode equals approved mode] *******************************
+ok: [localhost] => (item={'path': 'etc/build/signing.conf', 'mode': '0600'})
+
+TASK [Assert postcondition (skipped in check mode)] ****************************
+ok: [localhost] => (item={'changed': False, 'stat': {'exists': True, 'path': '<tmp-lab>/lab/runtime/etc/build/signing.conf', 'mode': '0600', 'isdir': False, 'ischr': False, 'isblk': False, 'isreg': True, 'isfifo': False, 'islnk': False, 'issock': False, 'uid': 0, 'gid': 0, 'size': 25, 'inode': 442508, 'dev': 65024, 'nlink': 1, 'atime': 1797956154.309541, 'mtime': 1797956152.8993688, 'ctime': 1797956155.9975412, 'wusr': True, 'rusr': True, 'xusr': False, 'wgrp': False, 'rgrp': False, 'xgrp': False, 'woth': False, 'roth': False, 'xoth': False, 'isuid': False, 'isgid': False, 'blocks': 8, 'block_size': 4096, 'device_type': 0, 'readable': True, 'writeable': True, 'executable': False, 'pw_name': 'root', 'gr_name': 'root', 'checksum': '831a127be5811c65c2499be83c72cc50d5d0dea4', 'mimetype': 'text/plain', 'charset': 'us-ascii', 'version': '3103269709', 'attributes': ['extents'], 'attr_flags': 'e'}, 'invocation': {'module_args': {'path': '<tmp-lab>/lab/runtime/etc/build/signing.conf', 'follow': False, 'get_checksum': True, 'get_mime': True, 'get_attributes': True, 'checksum_algorithm': 'sha1'}}, 'failed': False, 'item': {'path': 'etc/build/signing.conf', 'mode': '0600'}, 'ansible_loop_var': 'item'}) => {
+    "ansible_loop_var": "item",
+    "changed": false,
+    "item": {
+        "ansible_loop_var": "item",
+        "changed": false,
+        "failed": false,
+        "invocation": {
+            "module_args": {
+                "checksum_algorithm": "sha1",
+                "follow": false,
+                "get_attributes": true,
+                "get_checksum": true,
+                "get_mime": true,
+                "path": "<tmp-lab>/lab/runtime/etc/build/signing.conf"
+            }
+        },
+        "item": {
+            "mode": "0600",
+            "path": "etc/build/signing.conf"
+        },
+        "stat": {
+            "atime": 1797956154.309541,
+            "attr_flags": "e",
+            "attributes": [
+                "extents"
+            ],
+            "block_size": 4096,
+            "blocks": 8,
+            "charset": "us-ascii",
+            "checksum": "831a127be5811c65c2499be83c72cc50d5d0dea4",
+            "ctime": 1797956155.9975412,
+            "dev": 65024,
+            "device_type": 0,
+            "executable": false,
+            "exists": true,
+            "gid": 0,
+            "gr_name": "root",
+            "inode": 442508,
+            "isblk": false,
+            "ischr": false,
+            "isdir": false,
+            "isfifo": false,
+            "isgid": false,
+            "islnk": false,
+            "isreg": true,
+            "issock": false,
+            "isuid": false,
+            "mimetype": "text/plain",
+            "mode": "0600",
+            "mtime": 1797956152.8993688,
+            "nlink": 1,
+            "path": "<tmp-lab>/lab/runtime/etc/build/signing.conf",
+            "pw_name": "root",
+            "readable": true,
+            "rgrp": false,
+            "roth": false,
+            "rusr": true,
+            "size": 25,
+            "uid": 0,
+            "version": "3103269709",
+            "wgrp": false,
+            "woth": false,
+            "writeable": true,
+            "wusr": true,
+            "xgrp": false,
+            "xoth": false,
+            "xusr": false
+        }
+    },
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

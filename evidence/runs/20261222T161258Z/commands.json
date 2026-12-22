@@ -1,0 +1,106 @@
+[
+ {
+  "step": "lint",
+  "command": "ruff check .",
+  "exit_code": 0,
+  "seconds": 0.0,
+  "status": "ok",
+  "log": "logs/lint.log"
+ },
+ {
+  "step": "secret_scan",
+  "command": "/usr/bin/python3 scripts/secret_scan.py",
+  "exit_code": 0,
+  "seconds": 0.1,
+  "status": "ok",
+  "log": "logs/secret_scan.log"
+ },
+ {
+  "step": "bandit",
+  "command": "bandit -q -r backend/app cli -f json -o <run>/security/bandit.json --exit-zero",
+  "exit_code": 0,
+  "seconds": 0.8,
+  "status": "ok",
+  "log": "logs/bandit.log"
+ },
+ {
+  "step": "bandit_gate",
+  "command": "bandit -q -r backend/app cli -ll",
+  "exit_code": 0,
+  "seconds": 0.8,
+  "status": "ok",
+  "log": "logs/bandit_gate.log"
+ },
+ {
+  "step": "pip_audit",
+  "command": "pip-audit -r requirements.lock --progress-spinner off -f json -o <run>/security/pip_audit.json",
+  "exit_code": 0,
+  "seconds": 9.8,
+  "status": "ok",
+  "log": "logs/pip_audit.log"
+ },
+ {
+  "step": "scenarios",
+  "command": "/usr/bin/python3 lab/scenarios/run_scenarios.py --out <run>/scenarios",
+  "exit_code": 0,
+  "seconds": 29.2,
+  "status": "ok",
+  "log": "logs/scenarios.log"
+ },
+ {
+  "step": "demo",
+  "command": "/usr/bin/python3 scripts/demo.py --out <run>/demo",
+  "exit_code": 0,
+  "seconds": 2.5,
+  "status": "ok",
+  "log": "logs/demo.log"
+ },
+ {
+  "step": "resources",
+  "command": "/usr/bin/python3 scripts/measure_resources.py <run>/metrics/resource_usage.json",
+  "exit_code": 0,
+  "seconds": 6.4,
+  "status": "ok",
+  "log": "logs/resources.log"
+ },
+ {
+  "step": "compliance",
+  "command": "/usr/bin/python3 scripts/export_compliance.py <run>/compliance",
+  "exit_code": 0,
+  "seconds": 1.9,
+  "status": "ok",
+  "log": "logs/compliance.log"
+ },
+ {
+  "step": "openapi",
+  "command": "/usr/bin/python3 -c import json,sys;sys.path.insert(0,'backend');from app.api.app import create_app;from app.config import Settings;import tempfile;t=tempfile.mkdtemp();a=create_app(Settings(database_url=f'sqlite:///{t}/x.db',lab_runtime_dir=t,evidence_dir=t,sim_signing_key='x'*40));open('<run>/api/openapi.json','w').write(json.dumps(a.openapi(),indent=1))",
+  "exit_code": 0,
+  "seconds": 1.0,
+  "status": "ok",
+  "log": "logs/openapi.log"
+ },
+ {
+  "step": "tests",
+  "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider --junitxml=<run>/tests/junit.xml --cov --cov-report=json:<run>/tests/coverage.json --cov-report=term",
+  "exit_code": 0,
+  "seconds": 95.6,
+  "status": "ok",
+  "log": "logs/tests.log"
+ },
+ {
+  "step": "measure",
+  "command": "/usr/bin/python3 scripts/measure.py --out <run>/metrics/metrics.json",
+  "exit_code": 0,
+  "seconds": 9.0,
+  "status": "ok",
+  "log": "logs/measure.log"
+ },
+ {
+  "step": "ui",
+  "command": "/usr/bin/python3 scripts/ui_check.py <run>/ui",
+  "exit_code": 0,
+  "seconds": 5.1,
+  "status": "ok",
+  "log": "logs/ui.log"
+ }
+]
