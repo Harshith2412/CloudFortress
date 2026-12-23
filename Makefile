@@ -77,3 +77,11 @@ teardown: ## remove ONLY CloudFortress runtime state (lab/runtime, local DB, evi
 
 package: ## build ../CloudFortress_Complete.zip with manifest + checksum, then verify extraction
 	$(PY) scripts/package.py
+
+.PHONY: product-test product-demo product-serve
+product-test: ## independent multi-tenant product/security tests
+	$(PY) -m pytest -q tests_product
+product-demo: ## local authorization + simulated posture + real signature verification
+	$(PY) -m product_security.demo
+product-serve: ## loopback-only product API (startup prints new lab tokens)
+	$(PY) -m product_security

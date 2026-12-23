@@ -19,8 +19,10 @@ jobs:
       - run: bandit -q -r backend/app cli -ll
       - run: pip-audit -r requirements.lock --progress-spinner off
       - run: python -m pytest -q --junitxml=junit.xml --cov --cov-report=xml
+      - run: python -m pytest -q tests_product --junitxml=product-security-tests.xml
+      - run: python -m product_security.demo
       - run: python lab/scenarios/run_scenarios.py --out evidence/scenarios
       - run: python scripts/demo.py --out evidence/demo
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: test-results, path: "junit.xml\ncoverage.xml\nevidence/scenarios\nevidence/demo"}
+        with: {name: test-results, path: "junit.xml\nproduct-security-tests.xml\ncoverage.xml\nevidence/scenarios\nevidence/demo"}

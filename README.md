@@ -1,5 +1,22 @@
 # CloudFortress
 
+## Product-security track (local proof of concept)
+
+CloudFortress now distinguishes its original infrastructure-control lab (below) from a new,
+independently executable product-security track. The product track is a **modular FastAPI application**
+with a local SQLite database, not five independently deployed microservices. It includes 21 tenant-scoped
+business API operations, membership enforcement, independent request approval, scoped documents/audit,
+44 normalized simulated cloud posture checks (a subset derived from AWS-shaped configuration fixtures),
+16 approval-gated simulated snapshot remediation types, and real Ed25519 artifact-integrity checks.
+
+Run: `make product-test`, `make product-demo`, `make product-serve`. See
+[product-security audit](docs/PRODUCT_SECURITY_AUDIT.md) for observed tests, evidence, scope and gaps.
+No AWS, Kubernetes, Keycloak, CI cloud runner or scanner execution is implied by this track.
+
+---
+
+## Original security control lab
+
 Security control and assurance platform for a **simulated** enterprise: discover → assess → prioritize → approve → remediate → verify →
 roll back → record evidence → monitor for recurrence. Built and verified in the **simulation** profile (no containers, cloud account or
 credentials required). Nothing here was observed on real enterprise systems.
