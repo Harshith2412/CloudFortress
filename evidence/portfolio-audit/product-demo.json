@@ -1,0 +1,10 @@
+{
+  "profile": "local API + simulated posture",
+  "cross_tenant_status": 404,
+  "submit_status": 200,
+  "approval_state": "approved",
+  "posture_before": "FAIL",
+  "posture_after": "PASS",
+  "valid_signature": true,
+  "altered_signature": false
+}
